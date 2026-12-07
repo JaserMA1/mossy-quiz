@@ -46,6 +46,12 @@ p{line-height:1.7;margin:0 0 14px}
 .chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#app>*{animation:rise .45s ease both}#app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.1s}#app>*:nth-child(4){animation-delay:.15s}#app>*:nth-child(5){animation-delay:.2s}#app>*:nth-child(6){animation-delay:.25s}
+.opt{animation:rise .4s ease both}.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.18s}
+@keyframes pop{0%{transform:scale(.85) rotate(-4deg)}60%{transform:scale(1.04) rotate(2deg)}100%{transform:none}}.result-img{animation:pop .6s ease both}
+.share{background:#25D366;color:#fff}
+@media (prefers-reduced-motion:reduce){#app>*,.opt,.result-img{animation:none}}
 @media (min-width:700px){h1{font-size:36px}.wrap{padding-top:40px}}
 @media (prefers-reduced-motion:reduce){.opt{transition:none}}
 </style>
@@ -84,7 +90,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
       introText:"عادي. جاوب على ٣ أسئلة بسيطة، ونقول لك أي ماتشا تناسب ذوقك.",
       start:"ابدأ", step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
       resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"نقترح معها لتجربة أحلى",
-      see:"شوف المنتج", restart:"أعد الاختبار", all:"تصفح المنتجات",
+      see:"شوف المنتج", share:"شارك نتيجتك", shareText:function(n){return "طلعت لي "+n+" في اختبار ذوق موسي ماتشا! جرّب وشوف وش يطلع لك: ";}, restart:"أعد الاختبار", all:"تصفح المنتجات",
       q:[
         {t:"كيف تشرب الماتشا غالبًا؟", o:[
           {k:"cloud", t:"أول مرة أجربها، أو أبيها خفيفة مع الحليب"},
@@ -121,7 +127,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
       introText:"That's fine. Answer 3 simple questions and we'll tell you which matcha suits your taste.",
       start:"Start", step:function(n){return "Question "+n+" of 3";}, back:"Back",
       resultKicker:"Your closest match", why:"Why we picked it", pair:"Our suggestion for the best cup",
-      see:"View product", restart:"Retake the quiz", all:"Browse products",
+      see:"View product", share:"Share your result", shareText:function(n){return "I got "+n+" on the Mossy Matcha taste quiz! Find yours: ";}, restart:"Retake the quiz", all:"Browse products",
       q:[
         {t:"How do you usually drink matcha?", o:[
           {k:"cloud", t:"It's my first time, or I like it light with milk"},
@@ -213,7 +219,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
       '<div class="box"><b>'+L.why+'</b><p>'+esc(R.why)+'</p></div>'+
       '<div class="box"><b>'+L.pair+'</b><p>'+esc(R.pair)+'</p></div>'+
       '<div class="row"><a class="btn" href="'+P.url+'">'+L.see+'</a>'+
-      '<button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
+      '<a class="btn share" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(L.shareText(P.name)+location.href.split("?")[0])+'">'+L.share+'</a>'+'<button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
       '<button class="back" type="button" id="back">'+L.back+'</button>';
     document.getElementById("again").onclick=function(){step=0;answers=[];render();focusTop();};
     document.getElementById("back").onclick=function(){step=3;answers.length=2;render();focusTop();};
