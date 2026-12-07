@@ -37,12 +37,12 @@ p{line-height:1.7;margin:0 0 14px}
 .btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .back{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;padding:6px 0;margin-top:14px;text-decoration:underline}
-.result-img{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;margin:4px auto 18px;background:var(--cream)}
+.result-img{width:100%;max-width:240px;display:block;margin:4px auto 18px;filter:drop-shadow(0 18px 22px rgba(15,61,46,.2))}
 .tag{display:inline-block;background:var(--cream);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
 .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
 .box b{display:block;margin-bottom:4px}
 .box p{margin:0}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.chips{display:flex;gap:4px;justify-content:center;align-items:flex-end;margin:18px 0 6px}
 .chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
@@ -53,13 +53,13 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="https://mossymatcha.com" data-i18n="brand">موسي ماتشا <span>Mossy Matcha</span></a>
+    <a class="brand" href="https://mossymatcha.com"><img src="img/logo.png" alt="Mossy Matcha" style="height:44px;display:block"></a>
     <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
   </header>
 
   <main id="app" class="card" aria-live="polite"></main>
 
-  <footer><a href="https://mossymatcha.com" id="storeLink">mossymatcha.com</a></footer>
+  <footer><a href="https://mossymatcha.com">mossymatcha.com</a> · <a href="https://www.tiktok.com/@mossymatcha">TikTok @mossymatcha</a></footer>
 </div>
 
 <script>
@@ -68,13 +68,13 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
   var PRODUCTS = {
     cloud:{name:"Mossy Cloud",
       url:"https://mossymatcha.com/mossy-cloud-%D9%85%D8%A7%D8%AA%D8%B4%D8%A7-%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D9%86%D8%A7%D8%B9%D9%85%D8%A9-%D9%88%D9%83%D8%B1%D9%8A%D9%85%D9%8A%D8%A9-30-%D8%AC%D9%85/p710385720",
-      img:"https://cdn.files.salla.network/other/1230986231/395e6ee8-24eb-43ea-81e4-e4aa1dd54f70-standard.webp"},
+      img:"img/cloud.png"},
     grove:{name:"Mossy Grove",
       url:"https://mossymatcha.com/mossy-grove-%D9%85%D8%A7%D8%AA%D8%B4%D8%A7-%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D8%B9%D8%B7%D8%B1%D9%8A%D8%A9-%D9%88%D9%8A%D9%88%D9%85%D9%8A%D8%A9-30-%D8%AC%D9%85/p1483025617",
-      img:"https://cdn.salla.sa/mZZaOo/0195bb8a-7fb4-4af0-b0c8-e6b179339654-1000x1000-tBVuYtFWCnRORWbvUcfzAfF0fHNqJkRxJwmtk3UG.webp"},
+      img:"img/grove.png"},
     wild:{name:"Mossy Wild",
       url:"https://mossymatcha.com/mossy-wild-%D9%85%D8%A7%D8%AA%D8%B4%D8%A7-%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D8%B7%D8%B9%D9%85-%D9%82%D9%88%D9%8A-%D9%88%D9%88%D8%A7%D8%B6%D8%AD-30-%D8%AC%D9%85/p71094073",
-      img:"https://cdn.files.salla.network/products/1230986231/6587932e-b168-4f71-a519-a369b1468945-standard.webp"}
+      img:"img/wild.png"}
   };
 
   var T = {
@@ -83,7 +83,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
       introKicker:"اختبار الذوق", introTitle:"ما تدري وش تبي؟",
       introText:"عادي. جاوب على ٣ أسئلة بسيطة، ونقول لك أي ماتشا تناسب ذوقك.",
       start:"ابدأ", step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
-      resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"يحلى مع",
+      resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"نقترح معها لتجربة أحلى",
       see:"شوف المنتج", restart:"أعد الاختبار", all:"تصفح المنتجات",
       q:[
         {t:"كيف تشرب الماتشا غالبًا؟", o:[
@@ -120,7 +120,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
       introKicker:"Taste quiz", introTitle:"Not sure what you want?",
       introText:"That's fine. Answer 3 simple questions and we'll tell you which matcha suits your taste.",
       start:"Start", step:function(n){return "Question "+n+" of 3";}, back:"Back",
-      resultKicker:"Your closest match", why:"Why we picked it", pair:"Goes well with",
+      resultKicker:"Your closest match", why:"Why we picked it", pair:"Our suggestion for the best cup",
       see:"View product", restart:"Retake the quiz", all:"Browse products",
       q:[
         {t:"How do you usually drink matcha?", o:[
@@ -181,10 +181,10 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
     var L=T[lang];
     document.documentElement.lang=lang; document.documentElement.dir=L.dir;
     document.getElementById("lang").textContent=L.other;
-    document.querySelector(".brand").innerHTML=L.brand;
+    
     if(step===0){
       app.innerHTML='<p class="kicker">'+L.introKicker+'</p><h1>'+L.introTitle+'</h1><p>'+L.introText+'</p>'+
-        '<div class="chips"><span>Cloud</span><span>Grove</span><span>Wild</span></div>'+
+        '<div class="chips"><img src="img/cloud.png" style="width:90px"><img src="img/grove.png" style="width:110px"><img src="img/wild.png" style="width:90px"></div>'+
         '<div class="row"><button class="btn" id="start" type="button">'+L.start+'</button></div>';
       document.getElementById("start").onclick=function(){makeOrders();answers=[];step=1;render();focusTop();};
       return;
