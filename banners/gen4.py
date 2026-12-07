@@ -301,6 +301,45 @@ def tiktok():
        f'<div style="margin-top:22px"><span class="btn">{logo.format(w=30,c=CR)} @mossy.matcha</span></div></div>' + phone(250, 400, .9), bg=PK)
 tiktok()
 
+# ================= ORIGINS =================
+ORIG = {'cloud': ('شيزوكا', 'SHIZUOKA', 'أكبر منطقة لإنتاج الشاي في اليابان، عند جبل فوجي.'),
+        'grove': ('ياميه، فوكوكا', 'YAME', 'مشهورة بالشاي المزروع في الظل وريحته العطرية.'),
+        'wild': ('أوجي، كيوتو', 'UJI', 'موطن الماتشا التاريخي في اليابان من قرون.')}
+def origins():
+    def card(k, w, row=False):
+        tn, tx = TONE[k]; ar, en, fact = ORIG[k]
+        pin = f'<svg viewBox="0 0 40 52" width="34" height="44"><path d="M20 2C10 2 3 9.5 3 19c0 12 17 31 17 31s17-19 17-31C37 9.5 30 2 20 2z" fill="{CO}"/><circle cx="20" cy="19" r="7" fill="{tn}"/></svg>'
+        return (f'<div style="background:{tn};color:{tx};border-radius:36px;padding:28px 30px;width:{w}px;position:relative;overflow:hidden">'
+                f'<img src="{A}{k}-tin-raw.png" style="position:absolute;left:14px;bottom:-26px;width:{110 if row else 130}px;opacity:.95">'
+                f'<div style="display:flex;align-items:center;gap:10px">{pin}<span style="font:800 16px/1 \'B\';letter-spacing:.14em;direction:ltr;opacity:.8">{en} · JAPAN</span></div>'
+                f'<h3 style="font-size:40px;margin:12px 0 4px">{ar}</h3><p style="font-size:22px;font-weight:700;margin-bottom:6px"><span class="k" style="font-size:30px;font-weight:400">{N(k)}</span> · {AR[k]}</p>'
+                f'<p style="font-size:21px;opacity:.88;max-width:{w-170}px">{fact}</p></div>')
+    sun = orb(0, 0, 0, CO)
+    head = lambda s: (f'<span class="pill">FROM JAPAN</span><h2 style="font-size:{s}px;margin:16px 0 8px">ثلاث مناطق، ثلاث شخصيات</h2>'
+                      f'<p style="font-size:24px;color:#2b5546">كل ماتشا عندنا يابانية 100%، ولكل وحدة منطقتها اللي تعطيها طابعها.</p>')
+    fr('orig-d', 1440, 640, orb(1210, 40, 170, CO, .9) + leaf(90, 90, 140, -25) +
+       f'<svg style="position:absolute;left:0;top:250px" width="1440" height="80"><path d="M120 40 C 400 -10, 600 90, 720 40 S 1100 -10, 1320 40" stroke="{F}" stroke-width="3" stroke-dasharray="4 12" fill="none" opacity=".35"/></svg>'
+       f'<div style="position:absolute;inset-inline:0;top:56px;text-align:center">{head(62)}</div>'
+       f'<div style="position:absolute;inset-inline:0;top:300px;display:flex;gap:26px;justify-content:center">{"".join(card(k,410) for k in ids)}</div>', bg=CR)
+    fr('orig-m', 750, 1130, orb(600, -40, 160, CO, .9) +
+       f'<div style="position:absolute;inset-inline:40px;top:56px;text-align:center">{head(56)}</div>'
+       f'<div style="position:absolute;left:45px;top:300px;display:flex;flex-direction:column;gap:18px">{"".join(card(k,660,True) for k in ids)}</div>', bg=CR)
+origins()
+
+# ================= PRODUCT GALLERY: TASTE CARD (square) =================
+def pcard(k):
+    tn, tx = TONE[k]; p, b = LV[k]; pw, bw = LVW[k]; ar, en, fact = ORIG[k]
+    rows = grow('حضور طعم الماتشا', p, pw, tx, False, k, 26) + grow('المرارة', b, bw, tx, True, k, 26)
+    inner = (orb(-90, 700, 420, CO if k != 'grove' else GR, .3 if k != 'wild' else .2) + leaf(820, 60, 120, 20, GR if k != 'grove' else '#fff') +
+             tin(k, 30, 560, 360, -6) +
+             f'<div style="position:absolute;right:60px;top:56px;width:470px;color:{tx};zoom:1.32">'
+             f'<span class="pill" style="background:{"#fff" if k!="wild" else GR}">TASTE CARD</span>'
+             f'<h2 class="k" style="font-size:96px;font-weight:400;margin-top:14px;line-height:1.1">{N(k)}</h2>'
+             f'<p style="font-size:34px;font-weight:800;margin-bottom:10px">{AR[k]}</p>{rows}'
+             f'<div style="margin-top:22px;font-size:25px;line-height:1.6"><b>الأبرز فيها:</b> {STAR[k]}<br><b>نقترحها لـ:</b> {BEST[k]}<br><b>المنشأ:</b> {ar}، اليابان</div></div>')
+    fr(f'pc-{k}', 1000, 1000, inner, bg=tn)
+for k in ids: pcard(k)
+
 html = f'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>{"".join(v[2] for v in frames.values())}</body></html>'
 open('/home/claude/b4/all.html', 'w', encoding='utf-8').write(html)
 import json
