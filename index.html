@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ما تدري وش تبي؟ | Mossy Matcha</title>
+<meta name="description" content="جاوب على ٣ أسئلة بسيطة ونقول لك أي ماتشا من موسي تناسب ذوقك.">
+<meta property="og:title" content="ما تدري وش تبي؟ | Mossy Matcha">
+<meta property="og:description" content="٣ أسئلة بسيطة، ونقول لك أي ماتشا تناسب ذوقك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3e7d3;--soft:#fbf5ea;--green:#0f3d2e;--green2:#1f5a43;--line:#e3d3b8;--muted:#5d6f64}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--green);font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand span{font-weight:500;opacity:.7}
+.lang{border:1.5px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:26px 22px;box-shadow:0 10px 30px rgba(15,61,46,.06)}
+.kicker{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 6px}
+h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:800}
+h2{font-size:24px;line-height:1.3;margin:0 0 6px;font-weight:700}
+p{line-height:1.7;margin:0 0 14px}
+.hint{color:var(--muted);font-size:15px;margin-bottom:18px}
+.progress{display:flex;gap:6px;margin-bottom:18px}
+.progress i{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.progress i.on{background:var(--green)}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:start;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;font:inherit;font-size:17px;font-weight:600;color:var(--green);cursor:pointer;transition:border-color .15s,transform .15s}
+.opt:hover,.opt:focus-visible{border-color:var(--green);outline:none;transform:translateY(-1px)}
+.opt small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:var(--cream);border:0;border-radius:999px;padding:14px 26px;font:inherit;font-size:17px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;padding:6px 0;margin-top:14px;text-decoration:underline}
+.result-img{width:100%;max-width:280px;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;margin:4px auto 18px;background:var(--cream)}
+.tag{display:inline-block;background:var(--cream);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;margin-bottom:10px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.box b{display:block;margin-bottom:4px}
+.box p{margin:0}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media (min-width:700px){h1{font-size:36px}.wrap{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="https://mossymatcha.com" data-i18n="brand">موسي ماتشا <span>Mossy Matcha</span></a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+  </header>
+
+  <main id="app" class="card" aria-live="polite"></main>
+
+  <footer><a href="https://mossymatcha.com" id="storeLink">mossymatcha.com</a></footer>
+</div>
+
+<script>
+(function(){
+  var STORE = "https://mossymatcha.com";
+  var PRODUCTS = {
+    cloud:{name:"Mossy Cloud",
+      url:"https://mossymatcha.com/mossy-cloud-%D9%85%D8%A7%D8%AA%D8%B4%D8%A7-%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D9%86%D8%A7%D8%B9%D9%85%D8%A9-%D9%88%D9%83%D8%B1%D9%8A%D9%85%D9%8A%D8%A9-30-%D8%AC%D9%85/p710385720",
+      img:"https://cdn.files.salla.network/other/1230986231/395e6ee8-24eb-43ea-81e4-e4aa1dd54f70-standard.webp"},
+    grove:{name:"Mossy Grove",
+      url:"https://mossymatcha.com/mossy-grove-%D9%85%D8%A7%D8%AA%D8%B4%D8%A7-%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D8%B9%D8%B7%D8%B1%D9%8A%D8%A9-%D9%88%D9%8A%D9%88%D9%85%D9%8A%D8%A9-30-%D8%AC%D9%85/p1483025617",
+      img:"https://cdn.salla.sa/mZZaOo/0195bb8a-7fb4-4af0-b0c8-e6b179339654-1000x1000-tBVuYtFWCnRORWbvUcfzAfF0fHNqJkRxJwmtk3UG.webp"},
+    wild:{name:"Mossy Wild",
+      url:"https://mossymatcha.com/mossy-wild-%D9%85%D8%A7%D8%AA%D8%B4%D8%A7-%D9%8A%D8%A7%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D8%A8%D8%B7%D8%B9%D9%85-%D9%82%D9%88%D9%8A-%D9%88%D9%88%D8%A7%D8%B6%D8%AD-30-%D8%AC%D9%85/p71094073",
+      img:"https://cdn.files.salla.network/products/1230986231/6587932e-b168-4f71-a519-a369b1468945-standard.webp"}
+  };
+
+  var T = {
+    ar:{
+      dir:"rtl", other:"English", brand:'موسي ماتشا <span>Mossy Matcha</span>',
+      introKicker:"اختبار الذوق", introTitle:"ما تدري وش تبي؟",
+      introText:"عادي. جاوب على ٣ أسئلة بسيطة، ونقول لك أي ماتشا تناسب ذوقك.",
+      start:"ابدأ", step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
+      resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"يحلى مع",
+      see:"شوف المنتج", restart:"أعد الاختبار", all:"تصفح المنتجات",
+      q:[
+        {t:"كيف تشرب الماتشا غالبًا؟", o:[
+          {k:"cloud", t:"أول مرة أجربها، أو أبيها خفيفة مع الحليب"},
+          {k:"grove", t:"لاتيه بالحليب (عادي، شوفان، أو لوز)"},
+          {k:"wild",  t:"لاتيه مع سيرب أو حليب بنكهة", s:"السيرب والنكهات تغطي على الماتشا الخفيفة، فاخترنا لك ماتشا طعمها يبقى واضح معها."},
+          {k:null,    t:"أشربها بكل الطرق", fixed:true}
+        ]},
+        {t:"أي طعم يعجبك أكثر؟", o:[
+          {k:"cloud", t:"ناعم وكريمي، فيه حلاوة طبيعية"},
+          {k:"grove", t:"عطري، وريحته واضحة"},
+          {k:"wild",  t:"غني، وطعم الماتشا حاضر"}
+        ]},
+        {t:"كيف تحب طعم الماتشا؟", h:"فكّر وش تحب في القهوة: خفيفة ولا ثقيلة؟", o:[
+          {k:"cloud", t:"خفيف وناعم"},
+          {k:"grove", t:"متوازن"},
+          {k:"wild",  t:"غني وواضح"}
+        ]}
+      ],
+      r:{
+        cloud:{tag:"ناعمة وكريمية", text:"حلاوة طبيعية، ملمس كريمي، ومرارة قليلة.",
+          why:"تحب الطعم الناعم، وكلاود أنعم ماتشا عندنا ومرارتها قليلة، فتناسب أول تجربة واللاتيه الخفيف.",
+          pair:"حليب عادي أو حليب الشوفان، بدون إضافات أو بسكر خفيف."},
+        grove:{tag:"عطرية ويومية", text:"ريحة عطرية بلمسة مكسرات، تبقى واضحة مع الحليب.",
+          why:"تحب تحس بريحة الماتشا في لاتيه يومك، وقروف ريحتها تبقى واضحة مع الحليب بدون ما تطغى.",
+          pair:"حليب عادي أو شوفان أو لوز، ورشة قرفة أو هيل لو تحب."},
+        wild:{tag:"غنية وواضحة", text:"طعم ماتشا غني يبقى واضح حتى مع الحليب والنكهات.",
+          why:"السيرب والنكهات تغطي على الماتشا الخفيفة، ووايلد طعمها يبقى واضح معها.",
+          pair:"سيرب فانيلا أو فراولة، أو حليب جوز الهند، أو حليب بنكهة."}
+      }
+    },
+    en:{
+      dir:"ltr", other:"العربية", brand:'Mossy Matcha <span>موسي ماتشا</span>',
+      introKicker:"Taste quiz", introTitle:"Not sure what you want?",
+      introText:"That's fine. Answer 3 simple questions and we'll tell you which matcha suits your taste.",
+      start:"Start", step:function(n){return "Question "+n+" of 3";}, back:"Back",
+      resultKicker:"Your closest match", why:"Why we picked it", pair:"Goes well with",
+      see:"View product", restart:"Retake the quiz", all:"Browse products",
+      q:[
+        {t:"How do you usually drink matcha?", o:[
+          {k:"cloud", t:"It's my first time, or I like it light with milk"},
+          {k:"grove", t:"Latte with milk (regular, oat or almond)"},
+          {k:"wild",  t:"Latte with syrup or flavoured milk", s:"Syrups and flavours hide a light matcha, so we pick one whose taste stays clear."},
+          {k:null,    t:"I drink it every way", fixed:true}
+        ]},
+        {t:"Which taste do you like most?", o:[
+          {k:"cloud", t:"Smooth and creamy, naturally sweet"},
+          {k:"grove", t:"Aromatic, with a clear scent"},
+          {k:"wild",  t:"Rich, with the matcha taste up front"}
+        ]},
+        {t:"How do you like your matcha to taste?", h:"Think of your coffee: light or bold?", o:[
+          {k:"cloud", t:"Light and smooth"},
+          {k:"grove", t:"Balanced"},
+          {k:"wild",  t:"Rich and clear"}
+        ]}
+      ],
+      r:{
+        cloud:{tag:"Smooth & creamy", text:"Natural sweetness, a creamy texture and little bitterness.",
+          why:"You like a smooth taste. Cloud is our softest matcha with little bitterness, great for a first try or a light latte.",
+          pair:"Regular or oat milk, plain or lightly sweetened."},
+        grove:{tag:"Aromatic & everyday", text:"An aromatic, slightly nutty scent that stays clear in milk.",
+          why:"You want to notice the matcha in your daily latte. Grove's aroma stays clear with milk without taking over.",
+          pair:"Regular, oat or almond milk, with a pinch of cinnamon or cardamom if you like."},
+        wild:{tag:"Rich & clear", text:"A rich matcha taste that stays clear even with milk and flavours.",
+          why:"Syrups and flavours hide a light matcha. Wild's taste stays clear with them.",
+          pair:"Vanilla or strawberry syrup, coconut milk, or flavoured milk."}
+      }
+    }
+  };
+
+  var lang = /(^|[?&])lang=en/.test(location.search) ? "en" : "ar";
+  var step = 0, answers = [], orders = [];
+  var app = document.getElementById("app");
+
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+  function makeOrders(){
+    orders = [0,1,2].map(function(qi){
+      var idx = T.ar.q[qi].o.map(function(_,i){return i;});
+      var movable = idx.filter(function(i){return !T.ar.q[qi].o[i].fixed;});
+      var fixed = idx.filter(function(i){return T.ar.q[qi].o[i].fixed;});
+      return shuffle(movable).concat(fixed);
+    });
+  }
+  // One point per answer; highest total wins; any tie goes to the Q2 answer.
+  function score(){
+    var pts={cloud:0,grove:0,wild:0};
+    answers.forEach(function(k){ if(k) pts[k]++; });
+    var max=Math.max(pts.cloud,pts.grove,pts.wild);
+    var top=Object.keys(pts).filter(function(k){return pts[k]===max;});
+    return top.length===1 ? top[0] : answers[1];
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  function render(){
+    var L=T[lang];
+    document.documentElement.lang=lang; document.documentElement.dir=L.dir;
+    document.getElementById("lang").textContent=L.other;
+    document.querySelector(".brand").innerHTML=L.brand;
+    if(step===0){
+      app.innerHTML='<p class="kicker">'+L.introKicker+'</p><h1>'+L.introTitle+'</h1><p>'+L.introText+'</p>'+
+        '<div class="chips"><span>Cloud</span><span>Grove</span><span>Wild</span></div>'+
+        '<div class="row"><button class="btn" id="start" type="button">'+L.start+'</button></div>';
+      document.getElementById("start").onclick=function(){makeOrders();answers=[];step=1;render();focusTop();};
+      return;
+    }
+    if(step<=3){
+      var qi=step-1, q=L.q[qi];
+      var bars=[1,2,3].map(function(n){return '<i class="'+(n<=step?'on':'')+'"></i>';}).join("");
+      var opts=orders[qi].map(function(i){
+        var o=q.o[i];
+        return '<button class="opt" type="button" data-i="'+i+'">'+esc(o.t)+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</button>';
+      }).join("");
+      app.innerHTML='<div class="progress" aria-hidden="true">'+bars+'</div><p class="kicker">'+L.step(step)+'</p>'+
+        '<h2 id="qt" tabindex="-1">'+esc(q.t)+'</h2>'+(q.h?'<p class="hint">'+esc(q.h)+'</p>':'<div style="height:12px"></div>')+
+        '<div class="opts" role="group" aria-labelledby="qt">'+opts+'</div>'+
+        '<button class="back" type="button" id="back">'+L.back+'</button>';
+      Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){
+        b.onclick=function(){answers[qi]=q.o[+b.getAttribute("data-i")].k;step++;render();focusTop();};
+      });
+      document.getElementById("back").onclick=function(){step--;answers.length=Math.max(0,step-1);render();focusTop();};
+      return;
+    }
+    var key=score(), P=PRODUCTS[key], R=L.r[key];
+    app.innerHTML='<p class="kicker">'+L.resultKicker+'</p>'+
+      '<img class="result-img" src="'+P.img+'" alt="'+P.name+'">'+
+      '<h1 id="qt" tabindex="-1">'+P.name+'</h1><span class="tag">'+esc(R.tag)+'</span><p>'+esc(R.text)+'</p>'+
+      '<div class="box"><b>'+L.why+'</b><p>'+esc(R.why)+'</p></div>'+
+      '<div class="box"><b>'+L.pair+'</b><p>'+esc(R.pair)+'</p></div>'+
+      '<div class="row"><a class="btn" href="'+P.url+'">'+L.see+'</a>'+
+      '<button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
+      '<button class="back" type="button" id="back">'+L.back+'</button>';
+    document.getElementById("again").onclick=function(){step=0;answers=[];render();focusTop();};
+    document.getElementById("back").onclick=function(){step=3;answers.length=2;render();focusTop();};
+  }
+  function focusTop(){var h=document.getElementById("qt");if(h)h.focus({preventScroll:false});window.scrollTo(0,0);}
+
+  document.getElementById("lang").onclick=function(){lang=lang==="ar"?"en":"ar";render();};
+  render();
+})();
+</script>
+</body>
+</html>
