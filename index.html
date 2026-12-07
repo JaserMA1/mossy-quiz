@@ -46,6 +46,23 @@ p{line-height:1.7;margin:0 0 14px}
 .chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
+html{background:var(--cream)}body{background:transparent!important;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;border-radius:50%;z-index:-1}
+body:before{width:340px;height:340px;background:#FFBDBD;opacity:.55;top:-120px;left:-120px}
+body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px;right:-90px}
+.leafd{position:fixed;width:90px;height:45px;border-radius:100% 0 100% 0;background:#A7C957;z-index:-1;opacity:.8}
+.card{position:relative;overflow:hidden}
+.kicker{display:inline-block;background:#A7C957;color:var(--green);border-radius:99px;padding:3px 14px;font-weight:700;font-size:13px;letter-spacing:.04em}
+.progress i.on{background:#FF7F7A}
+.opt{border-radius:18px}
+.opt:hover,.opt:focus-visible{background:#FBF5EA;border-color:#FF7F7A}
+.opt.picked{background:#DCE8B0;border-color:var(--green)}
+#start{background:#FF7F7A;color:var(--green)}
+.res-cloud{background:#FFDCD6!important}.res-grove{background:#DCE8B0!important}.res-wild{background:#0F3D2E!important;color:#F3E7D3}
+.res-wild .box{background:#ffffff14;border-color:#ffffff22;color:#F3E7D3}.res-wild .tag{background:#A7C957;color:#0F3D2E}.res-wild .kicker{background:#FF7F7A}
+.res-wild .btn:not(.share):not(.ghost){background:#F3E7D3;color:#0F3D2E}.res-wild .btn.ghost{color:#F3E7D3;border-color:#F3E7D3}.res-wild .back{color:#F3E7D3aa}
+.res-cloud .box,.res-grove .box{background:#ffffffb3}
+
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #app>*{animation:rise .45s ease both}#app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.1s}#app>*:nth-child(4){animation-delay:.15s}#app>*:nth-child(5){animation-delay:.2s}#app>*:nth-child(6){animation-delay:.25s}
 .opt{animation:rise .4s ease both}.opt:nth-child(2){animation-delay:.06s}.opt:nth-child(3){animation-delay:.12s}.opt:nth-child(4){animation-delay:.18s}
@@ -57,6 +74,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
 </style>
 </head>
 <body>
+<div class="leafd" style="top:120px;right:-20px;transform:rotate(-25deg)"></div><div class="leafd" style="bottom:160px;left:-10px;transform:rotate(30deg);background:#FFBDBD"></div>
 <div class="wrap">
   <header>
     <a class="brand" href="https://mossymatcha.com"><img src="img/logo.png" alt="Mossy Matcha" style="height:44px;display:block"></a>
@@ -188,6 +206,7 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
     document.documentElement.lang=lang; document.documentElement.dir=L.dir;
     document.getElementById("lang").textContent=L.other;
     
+    app.classList.remove('res-cloud','res-grove','res-wild');
     if(step===0){
       app.innerHTML='<p class="kicker">'+L.introKicker+'</p><h1>'+L.introTitle+'</h1><p>'+L.introText+'</p>'+
         '<div class="chips"><img src="img/cloud.png" style="width:90px"><img src="img/grove.png" style="width:110px"><img src="img/wild.png" style="width:90px"></div>'+
@@ -207,12 +226,12 @@ footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:v
         '<div class="opts" role="group" aria-labelledby="qt">'+opts+'</div>'+
         '<button class="back" type="button" id="back">'+L.back+'</button>';
       Array.prototype.forEach.call(app.querySelectorAll(".opt"),function(b){
-        b.onclick=function(){answers[qi]=q.o[+b.getAttribute("data-i")].k;step++;render();focusTop();};
+        b.onclick=function(){answers[qi]=q.o[+b.getAttribute("data-i")].k;b.classList.add('picked');setTimeout(function(){step++;render();focusTop();},220);};
       });
       document.getElementById("back").onclick=function(){step--;answers.length=Math.max(0,step-1);render();focusTop();};
       return;
     }
-    var key=score(), P=PRODUCTS[key], R=L.r[key];
+    var key=score(), P=PRODUCTS[key], R=L.r[key];app.classList.remove('res-cloud','res-grove','res-wild');app.classList.add('res-'+key);
     app.innerHTML='<p class="kicker">'+L.resultKicker+'</p>'+
       '<img class="result-img" src="'+P.img+'" alt="'+P.name+'">'+
       '<h1 id="qt" tabindex="-1">'+P.name+'</h1><span class="tag">'+esc(R.tag)+'</span><p>'+esc(R.text)+'</p>'+
