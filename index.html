@@ -49,6 +49,8 @@ p{line-height:1.7;margin:0 0 14px}
 .box p{margin:0}
 .chips{display:flex;gap:4px;justify-content:center;align-items:flex-end;margin:18px 0 6px}
 .chips span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.home-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--green);border-radius:999px;color:var(--green);font-weight:700;text-decoration:none}
+.home-link:hover,.home-link:focus-visible{background:#DCE8B0}
 footer{margin-top:auto;padding-top:26px;text-align:center;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
 html{background:var(--cream)}body{background:transparent!important;position:relative;overflow-x:hidden}
@@ -88,7 +90,7 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
 
   <main id="app" class="card" aria-live="polite"></main>
 
-  <footer><a href="https://mossymatcha.com">mossymatcha.com</a> · <a href="https://www.tiktok.com/@mossy.matcha">TikTok @mossy.matcha</a></footer>
+  <footer><a class="home-link" id="store-home" href="https://mossymatcha.com/">العودة للرئيسية</a> · <a href="https://www.tiktok.com/@mossy.matcha">TikTok @mossy.matcha</a></footer>
 </div>
 
 <script>
@@ -209,6 +211,7 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
   function render(){
     var L=T[lang];
     document.documentElement.lang=lang; document.documentElement.dir=L.dir;
+    document.getElementById("store-home").textContent=lang==="ar"?"العودة للرئيسية":"Back to store home";
     document.getElementById("lang").textContent=L.other;
     
     app.classList.remove('res-cloud','res-grove','res-wild');
