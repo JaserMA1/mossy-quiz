@@ -10,7 +10,7 @@
 <link rel="icon" href="img/favicon.png"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Kaushan+Script&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#f3e7d3;--soft:#fbf5ea;--green:#0f3d2e;--green2:#1f5a43;--line:#e3d3b8;--muted:#5d6f64}
 *{box-sizing:border-box}
@@ -78,6 +78,45 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
 @media (prefers-reduced-motion:reduce){#app>*,.opt,.result-img{animation:none}}
 @media (min-width:700px){h1{font-size:36px}.wrap{padding-top:40px}}
 @media (prefers-reduced-motion:reduce){.opt{transition:none}}
+
+/* v2 visual refinement — layout and styling only; questions, scoring and links unchanged */
+.wrap{max-width:600px}
+.card{padding:28px 22px 24px;border-radius:28px}
+.meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 4px}
+.meta span{background:var(--cream);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.intro{text-align:center}.intro .kicker{margin-inline:auto}
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;height:190px;margin:14px 0 8px}
+.stage:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#FFBDBD;left:50%;top:0;transform:translateX(-50%)}
+.stage:after{content:"";position:absolute;width:52px;height:52px;border-radius:50%;background:#FF7F7A;left:calc(50% - 120px);top:6px}
+.stage img{position:relative;z-index:1;filter:drop-shadow(0 14px 16px rgba(15,61,46,.22))}
+.stage img:nth-child(1){width:96px;transform:rotate(-8deg) translateX(-8px)}.stage img:nth-child(2){width:120px;z-index:2}.stage img:nth-child(3){width:96px;transform:rotate(8deg) translateX(8px)}
+.btn.wide{width:100%;min-height:56px;font-size:19px}
+#start{background:#FF7F7A;color:var(--green)}
+.opt{display:flex;align-items:center;gap:12px;min-height:60px;font-size:17px;padding:14px 16px}
+.opt:before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:#fff;transition:.15s}
+.opt span{flex:1}
+.opt:hover:before,.opt:focus-visible:before{border-color:#FF7F7A}
+.opt.picked:before{border-color:var(--green);background:var(--green);box-shadow:inset 0 0 0 4px #DCE8B0}
+.opt small{margin-top:5px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.qhead .kicker{margin:0}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--green)}
+.back:hover{border-color:var(--green)}
+.res{ text-align:center}
+.res .stage{height:220px;margin-top:6px}.res .stage:before{width:200px;height:200px}
+.res .result-img{max-width:150px;margin:0;position:relative;z-index:1}
+.res-cloud .stage:before{background:#fff}.res-grove .stage:before{background:#fff9}.res-wild .stage:before{background:#1f5a43}
+.res h1{font-family:"Kaushan Script","Baloo Bhaijaan 2",cursive;font-weight:400;font-size:44px;margin:4px 0 6px}
+.meters{display:grid;gap:8px;margin:14px 0 4px;text-align:start}
+.meters div{display:flex;justify-content:space-between;align-items:center;background:#ffffffb3;border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+.meters em{font-style:normal;opacity:.7;font-weight:500}
+.meters i{display:inline-block;width:24px;height:9px;border-radius:9px;margin-inline-start:4px;background:#0f3d2e22}.meters i.on{background:var(--green)}.meters i.hot{background:#FF7F7A}
+.res-wild .meters div{background:#ffffff14}.res-wild .meters i{background:#ffffff33}.res-wild .meters i.on{background:#F3E7D3}.res-wild .meters i.hot{background:#FF7F7A}
+.res .box{text-align:start}
+.res .row{flex-direction:column}.res .row .btn{width:100%;min-height:54px}
+.res .row2{display:flex;gap:10px;margin-top:10px}.res .row2 .btn{flex:1;min-height:50px;font-size:16px;padding:12px}
+.res-wild .row2 .ghost{color:#F3E7D3!important;border-color:#F3E7D3aa!important}
+@media (min-width:700px){.stage{height:210px}.res h1{font-size:52px}}
 </style>
 </head>
 <body>
@@ -113,7 +152,7 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
       dir:"rtl", other:"English", brand:'موسي ماتشا <span>Mossy Matcha</span>',
       introKicker:"اختبار الذوق", introTitle:"ما تدري وش تبي؟",
       introText:"عادي. جاوب على ٣ أسئلة بسيطة، ونقول لك أي ماتشا تناسب ذوقك.",
-      start:"ابدأ", step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
+      start:"ابدأ الاختبار", meta:["٣ أسئلة","أقل من دقيقة"], mt:["حضور طعم الماتشا","المرارة"], step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
       resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"نقترح معها لتجربة أحلى",
       see:"شوف المنتج", share:"شارك نتيجتك", shareText:function(n){return "طلعت لي "+n+" في اختبار ذوق موسي ماتشا! جرّب وشوف وش يطلع لك: ";}, restart:"أعد الاختبار", all:"تصفح المنتجات",
       q:[
@@ -135,13 +174,13 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
         ]}
       ],
       r:{
-        cloud:{tag:"ناعمة وكريمية", text:"حلاوة طبيعية، ملمس كريمي، ومرارة قليلة.",
+        cloud:{lv:["خفيف","قليلة جدًا"],tag:"ناعمة وكريمية", text:"حلاوة طبيعية، ملمس كريمي، ومرارة قليلة.",
           why:"تحب الطعم الناعم، وكلاود أنعم ماتشا عندنا ومرارتها قليلة، فتناسب أول تجربة واللاتيه الخفيف.",
           pair:"حليب عادي أو حليب الشوفان، بدون إضافات أو بسكر خفيف."},
-        grove:{tag:"عطرية ويومية", text:"ريحة عطرية بلمسة مكسرات، تبقى واضحة مع الحليب.",
+        grove:{lv:["متوسط","خفيفة"],tag:"عطرية ويومية", text:"ريحة عطرية بلمسة مكسرات، تبقى واضحة مع الحليب.",
           why:"تحب تحس بريحة الماتشا في لاتيه يومك، وقروف ريحتها تبقى واضحة مع الحليب بدون ما تطغى.",
           pair:"حليب عادي أو شوفان أو لوز، ورشة قرفة أو هيل لو تحب."},
-        wild:{tag:"غنية وواضحة", text:"طعم ماتشا غني يبقى واضح حتى مع الحليب والنكهات.",
+        wild:{lv:["غني","قليلة"],tag:"غنية وواضحة", text:"طعم ماتشا غني يبقى واضح حتى مع الحليب والنكهات.",
           why:"السيرب والنكهات تغطي على الماتشا الخفيفة، ووايلد طعمها يبقى واضح معها.",
           pair:"سيرب فانيلا أو فراولة، أو حليب جوز الهند، أو حليب بنكهة."}
       }
@@ -150,7 +189,7 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
       dir:"ltr", other:"العربية", brand:'Mossy Matcha <span>موسي ماتشا</span>',
       introKicker:"Taste quiz", introTitle:"Not sure what you want?",
       introText:"That's fine. Answer 3 simple questions and we'll tell you which matcha suits your taste.",
-      start:"Start", step:function(n){return "Question "+n+" of 3";}, back:"Back",
+      start:"Start the quiz", meta:["3 questions","Under a minute"], mt:["Matcha presence","Bitterness"], step:function(n){return "Question "+n+" of 3";}, back:"Back",
       resultKicker:"Your closest match", why:"Why we picked it", pair:"Our suggestion for the best cup",
       see:"View product", share:"Share your result", shareText:function(n){return "I got "+n+" on the Mossy Matcha taste quiz! Find yours: ";}, restart:"Retake the quiz", all:"Browse products",
       q:[
@@ -172,13 +211,13 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
         ]}
       ],
       r:{
-        cloud:{tag:"Smooth & creamy", text:"Natural sweetness, a creamy texture and little bitterness.",
+        cloud:{lv:["Light","Very low"],tag:"Smooth & creamy", text:"Natural sweetness, a creamy texture and little bitterness.",
           why:"You like a smooth taste. Cloud is our softest matcha with little bitterness, great for a first try or a light latte.",
           pair:"Regular or oat milk, plain or lightly sweetened."},
-        grove:{tag:"Aromatic & everyday", text:"An aromatic, slightly nutty scent that stays clear in milk.",
+        grove:{lv:["Medium","Low"],tag:"Aromatic & everyday", text:"An aromatic, slightly nutty scent that stays clear in milk.",
           why:"You want to notice the matcha in your daily latte. Grove's aroma stays clear with milk without taking over.",
           pair:"Regular, oat or almond milk, with a pinch of cinnamon or cardamom if you like."},
-        wild:{tag:"Rich & clear", text:"A rich matcha taste that stays clear even with milk and flavours.",
+        wild:{lv:["Rich","Low"],tag:"Rich & clear", text:"A rich matcha taste that stays clear even with milk and flavours.",
           why:"Syrups and flavours hide a light matcha. Wild's taste stays clear with them.",
           pair:"Vanilla or strawberry syrup, coconut milk, or flavoured milk."}
       }
@@ -216,9 +255,10 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
     
     app.classList.remove('res-cloud','res-grove','res-wild');
     if(step===0){
-      app.innerHTML='<p class="kicker">'+L.introKicker+'</p><h1>'+L.introTitle+'</h1><p>'+L.introText+'</p>'+
-        '<div class="chips"><img src="img/cloud.png" style="width:90px"><img src="img/grove.png" style="width:110px"><img src="img/wild.png" style="width:90px"></div>'+
-        '<div class="row"><button class="btn" id="start" type="button">'+L.start+'</button></div>';
+      app.innerHTML='<div class="intro"><p class="kicker">'+L.introKicker+'</p><h1>'+L.introTitle+'</h1><p>'+L.introText+'</p>'+
+        '<div class="stage" aria-hidden="true"><img src="img/cloud.png" alt=""><img src="img/grove.png" alt=""><img src="img/wild.png" alt=""></div>'+
+        '<div class="meta"><span>'+L.meta[0]+'</span><span>'+L.meta[1]+'</span></div>'+
+        '<div class="row"><button class="btn wide" id="start" type="button">'+L.start+'</button></div></div>';
       document.getElementById("start").onclick=function(){makeOrders();answers=[];step=1;render();focusTop();};
       return;
     }
@@ -227,9 +267,9 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
       var bars=[1,2,3].map(function(n){return '<i class="'+(n<=step?'on':'')+'"></i>';}).join("");
       var opts=orders[qi].map(function(i){
         var o=q.o[i];
-        return '<button class="opt" type="button" data-i="'+i+'">'+esc(o.t)+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</button>';
+        return '<button class="opt" type="button" data-i="'+i+'"><span>'+esc(o.t)+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</span></button>';
       }).join("");
-      app.innerHTML='<div class="progress" aria-hidden="true">'+bars+'</div><p class="kicker">'+L.step(step)+'</p>'+
+      app.innerHTML='<div class="progress" aria-hidden="true">'+bars+'</div><div class="qhead"><p class="kicker">'+L.step(step)+'</p></div>'+
         '<h2 id="qt" tabindex="-1">'+esc(q.t)+'</h2>'+(q.h?'<p class="hint">'+esc(q.h)+'</p>':'<div style="height:12px"></div>')+
         '<div class="opts" role="group" aria-labelledby="qt">'+opts+'</div>'+
         '<button class="back" type="button" id="back">'+L.back+'</button>';
@@ -240,14 +280,17 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
       return;
     }
     var key=score(), P=PRODUCTS[key], R=L.r[key];app.classList.remove('res-cloud','res-grove','res-wild');app.classList.add('res-'+key);
-    app.innerHTML='<p class="kicker">'+L.resultKicker+'</p>'+
-      '<img class="result-img" src="'+P.img+'" alt="'+P.name+'">'+
-      '<h1 id="qt" tabindex="-1">'+P.name+'</h1><span class="tag">'+esc(R.tag)+'</span><p>'+esc(R.text)+'</p>'+
+    var LVN={cloud:[1,1],grove:[2,2],wild:[3,1]}[key];
+    function mt(n,hot){var h='';for(var j=0;j<3;j++)h+='<i class="'+(j<n?(hot?'hot':'on'):'')+'"></i>';return '<span aria-hidden="true">'+h+'</span>';}
+    app.innerHTML='<div class="res"><p class="kicker">'+L.resultKicker+'</p>'+
+      '<div class="stage"><img class="result-img" src="'+P.img+'" alt="'+P.name+'"></div>'+
+      '<h1 id="qt" tabindex="-1">'+P.name.replace("Mossy ","")+'</h1><span class="tag">'+esc(R.tag)+'</span><p>'+esc(R.text)+'</p>'+
+      '<div class="meters"><div><span>'+L.mt[0]+' <em>· '+esc(R.lv[0])+'</em></span>'+mt(LVN[0])+'</div><div><span>'+L.mt[1]+' <em>· '+esc(R.lv[1])+'</em></span>'+mt(LVN[1],1)+'</div></div>'+
       '<div class="box"><b>'+L.why+'</b><p>'+esc(R.why)+'</p></div>'+
       '<div class="box"><b>'+L.pair+'</b><p>'+esc(R.pair)+'</p></div>'+
-      '<div class="row"><a class="btn" href="'+P.url+'">'+L.see+'</a>'+
-      '<a class="btn share" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(L.shareText(P.name)+location.href.split("?")[0])+'">'+L.share+'</a>'+'<button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
-      '<button class="back" type="button" id="back">'+L.back+'</button>';
+      '<div class="row"><a class="btn" href="'+P.url+'">'+L.see+(lang==="ar"?' ←':' →')+'</a></div>'+
+      '<div class="row2"><a class="btn share" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(L.shareText(P.name)+location.href.split("?")[0])+'">'+L.share+'</a>'+'<button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
+      '<button class="back" type="button" id="back">'+L.back+'</button></div>';
     document.getElementById("again").onclick=function(){step=0;answers=[];render();focusTop();};
     document.getElementById("back").onclick=function(){step=3;answers.length=2;render();focusTop();};
   }
