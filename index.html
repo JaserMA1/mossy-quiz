@@ -182,74 +182,74 @@ setTimeout(hide,2500);})();
       dir:"rtl", other:"English", brand:'موسي ماتشا <span>Mossy Matcha</span>',
       introKicker:"اختبار الذوق", introTitle:"ما تدري وش تبي؟",
       introText:"عادي. جاوب على ٣ أسئلة بسيطة، ونقول لك أي ماتشا تناسب ذوقك.",
-      start:"ابدأ الاختبار", meta:["٣ أسئلة","أقل من دقيقة"], mt:["حضور طعم الماتشا","المرارة"], step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
-      resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"نقترح معها لتجربة أحلى",
-      see:"شوف المنتج", share:"شارك نتيجتك", shareText:function(n){return "طلعت لي "+n+" في اختبار ذوق موسي ماتشا! جرّب وشوف وش يطلع لك: ";}, restart:"أعد الاختبار", all:"تصفح المنتجات",
+      start:"ابدأ الاختبار", meta:["٣ أسئلة","أقل من دقيقة"], mt:["قوة النكهة","المرارة"], step:function(n){return "السؤال "+n+" من 3";}, back:"رجوع",
+      resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"طريقتنا المفضلة",
+      see:"شوف المنتج", restart:"أعد الاختبار", all:"تصفح المنتجات",
       q:[
-        {t:"كم صار لك مع الماتشا؟", h:"عشان نعرف من وين نبدأ معك.", o:[
-          {k:"cloud", t:"جديد عليها، أو توني أبدأ"},
-          {k:"grove", t:"أشربها بانتظام، وأبي وحدة لكل يوم"},
-          {k:"wild",  t:"جربت أنواع كثير، وأبي طعم أغنى"}
+        {t:"كيف تحب حضور طعم الماتشا في كوبك؟", h:"اختر الأقرب لذوقك.", o:[
+          {k:"cloud", t:"هادي وناعم، ما يطغى على الكوب"},
+          {k:"grove", t:"متوازن، أحس فيه بوضوح"},
+          {k:"wild",  t:"جريء وواضح من أول رشفة"},
+          {k:null,    t:"أحبها بكل الطرق", fixed:true}
         ]},
-        {t:"وش الطعم اللي تبيه في كوبك؟", h:"فكّر في طعم الماتشا نفسها، مو الحليب أو السكر.", o:[
-          {k:"cloud", t:"ناعم وكريمي: حلاوة طبيعية ومرارة قليلة"},
-          {k:"grove", t:"عطري ومتوازن: ريحة واضحة بلمسة مكسرات"},
-          {k:"wild",  t:"غني وقوي: طعم ماتشا يبان حتى مع السيرب"}
+        {t:"أي نكهة طبيعية تشدّك أكثر؟", h:"فكّر في طعم الماتشا نفسها، مو الإضافات.", o:[
+          {k:"cloud", t:"حلاوة طبيعية وقوام كريمي"},
+          {k:"grove", t:"لمسة مكسرات وتحميص خفيف"},
+          {k:"wild",  t:"طعم ماتشا أخضر وحيوي"}
         ]},
-        {t:"وش موقفك من مرارة الماتشا؟", h:"كل ماتشا فيها مرارة بسيطة، وش يناسبك أكثر؟", o:[
-          {k:"cloud", t:"أبيها أقل شي، شبه ما تنحس"},
-          {k:"grove", t:"مرارة خفيفة تعجبني، تعطيها طابعها"},
-          {k:"wild",  t:"أبيها قليلة، بس الطعم يكون حاضر وقوي"},
-          {k:null,    t:"ما تفرق معي", fixed:true}
+        {t:"وش يناسبك من ناحية المرارة؟", h:"كل ماتشا فيها مرارة بسيطة، وهي جزء من طابعها.", o:[
+          {k:"cloud", t:"أبيها في أقل درجاتها، مع نعومة"},
+          {k:"grove", t:"مرارة متوسطة تعطيها عمق وطابع"},
+          {k:"wild",  t:"منخفضة، بس النكهة تبقى حاضرة"}
         ]}
       ],
       r:{
-        cloud:{lv:["خفيف","قليلة جدًا"],tag:"ناعمة وكريمية", text:"حلاوة طبيعية، ملمس كريمي، ومرارة قليلة.",
-          why:"تحب الطعم الناعم، وكلاود أنعم ماتشا عندنا ومرارتها قليلة، فتناسب أول تجربة واللاتيه الخفيف.",
-          pair:"حليب عادي أو حليب الشوفان، بدون إضافات أو بسكر خفيف."},
-        grove:{lv:["متوسط","خفيفة"],tag:"عطرية ويومية", text:"ريحة عطرية بلمسة مكسرات، تبقى واضحة مع الحليب.",
-          why:"تحب تحس بريحة الماتشا في لاتيه يومك، وقروف ريحتها تبقى واضحة مع الحليب بدون ما تطغى.",
-          pair:"حليب عادي أو شوفان أو لوز، ورشة قرفة أو هيل لو تحب."},
-        wild:{lv:["غني","قليلة"],tag:"غنية وواضحة", text:"طعم ماتشا غني يبقى واضح حتى مع الحليب والنكهات.",
-          why:"السيرب والنكهات تغطي على الماتشا الخفيفة، ووايلد طعمها يبقى واضح معها.",
-          pair:"سيرب فانيلا أو فراولة، أو حليب جوز الهند، أو حليب بنكهة."}
+        cloud:{lv:["منخفضة","منخفضة"],tag:"ناعمة وكريمية", text:"ماتشا رقيقة بحلاوة طبيعية وقوام كريمي، ومرارتها منخفضة.",
+          why:"تحب الطعم الناعم والهادي. كلاود أنعم ماتشا عندنا، بحلاوة طبيعية وقوام كريمي ومرارة منخفضة.",
+          pair:"لاتيه كلاسيكي يبرز نعومتها، أو جرّبها صافية مع الماء. وتحلى مع أي حليب أو إضافة تحبها."},
+        grove:{lv:["متوسطة","متوسطة"],tag:"متوازنة وغنية", text:"ماتشا متوازنة وغنية، بلمسة مكسرات وتحميص خفيف.",
+          why:"تحب طعم ماتشا متوازن تحس فيه بوضوح. قروف نكهتها مستديرة ودافئة، بلمسة مكسرات وتحميص خفيف.",
+          pair:"لاتيه دافي يبرز لمسة المكسرات، ورشة قرفة لو حاب. وتحلى مع أي حليب أو إضافة تحبها."},
+        wild:{lv:["عالية","منخفضة"],tag:"جريئة وحيوية", text:"ماتشا جريئة وحيوية، طعمها حاضر وواضح ومرارتها منخفضة.",
+          why:"تحب طعم الماتشا يكون واضح في كوبك. وايلد أجرأ ماتشا عندنا، نكهتها حاضرة ومرارتها منخفضة.",
+          pair:"لاتيه بالفراولة أو الفانيلا، لأن طعمها يبقى واضح مع النكهات. وتحلى مع أي حليب أو إضافة تحبها."}
       }
     },
     en:{
       dir:"ltr", other:"العربية", brand:'Mossy Matcha <span>موسي ماتشا</span>',
       introKicker:"Taste quiz", introTitle:"Not sure what you want?",
       introText:"That's fine. Answer 3 simple questions and we'll tell you which matcha suits your taste.",
-      start:"Start the quiz", meta:["3 questions","Under a minute"], mt:["Matcha presence","Bitterness"], step:function(n){return "Question "+n+" of 3";}, back:"Back",
-      resultKicker:"Your closest match", why:"Why we picked it", pair:"Our suggestion for the best cup",
-      see:"View product", share:"Share your result", shareText:function(n){return "I got "+n+" on the Mossy Matcha taste quiz! Find yours: ";}, restart:"Retake the quiz", all:"Browse products",
+      start:"Start the quiz", meta:["3 questions","Under a minute"], mt:["Intensity","Bitterness"], step:function(n){return "Question "+n+" of 3";}, back:"Back",
+      resultKicker:"Your closest match", why:"Why we picked it", pair:"Our favourite way to enjoy it",
+      see:"View product", restart:"Retake the quiz", all:"Browse products",
       q:[
-        {t:"How long have you been drinking matcha?", h:"So we know where to start.", o:[
-          {k:"cloud", t:"I'm new to it, or just starting"},
-          {k:"grove", t:"I drink it regularly and want one for every day"},
-          {k:"wild",  t:"I've tried many kinds and want a richer taste"}
+        {t:"How present should the matcha taste be in your cup?", h:"Pick the one closest to your taste.", o:[
+          {k:"cloud", t:"Soft and smooth, never overpowering"},
+          {k:"grove", t:"Balanced, clearly there"},
+          {k:"wild",  t:"Bold and clear from the first sip"},
+          {k:null,    t:"I love it every way", fixed:true}
         ]},
-        {t:"What taste do you want in your cup?", h:"Think about the matcha itself, not the milk or sugar.", o:[
-          {k:"cloud", t:"Smooth and creamy: natural sweetness, little bitterness"},
-          {k:"grove", t:"Aromatic and balanced: a clear scent with a nutty note"},
-          {k:"wild",  t:"Rich and bold: a matcha taste that shows even with syrup"}
+        {t:"Which natural notes draw you in?", h:"Think about the matcha itself, not the add-ins.", o:[
+          {k:"cloud", t:"Natural sweetness and a creamy body"},
+          {k:"grove", t:"Nutty, lightly toasted notes"},
+          {k:"wild",  t:"A green, vibrant matcha taste"}
         ]},
-        {t:"How do you feel about matcha's bitterness?", h:"All matcha has a little bitterness. What suits you best?", o:[
-          {k:"cloud", t:"As little as possible, barely there"},
-          {k:"grove", t:"A light bitterness is nice, it gives it character"},
-          {k:"wild",  t:"Low bitterness, but a strong, present taste"},
-          {k:null,    t:"Doesn't matter to me", fixed:true}
+        {t:"How do you like the bitterness?", h:"Every matcha has a little bitterness. It's part of its character.", o:[
+          {k:"cloud", t:"As low as possible, with a smooth finish"},
+          {k:"grove", t:"A medium bitterness that adds depth"},
+          {k:"wild",  t:"Low, with a flavour that stays present"}
         ]}
       ],
       r:{
-        cloud:{lv:["Light","Very low"],tag:"Smooth & creamy", text:"Natural sweetness, a creamy texture and little bitterness.",
-          why:"You like a smooth taste. Cloud is our softest matcha with little bitterness, great for a first try or a light latte.",
-          pair:"Regular or oat milk, plain or lightly sweetened."},
-        grove:{lv:["Medium","Low"],tag:"Aromatic & everyday", text:"An aromatic, slightly nutty scent that stays clear in milk.",
-          why:"You want to notice the matcha in your daily latte. Grove's aroma stays clear with milk without taking over.",
-          pair:"Regular, oat or almond milk, with a pinch of cinnamon or cardamom if you like."},
-        wild:{lv:["Rich","Low"],tag:"Rich & clear", text:"A rich matcha taste that stays clear even with milk and flavours.",
-          why:"Syrups and flavours hide a light matcha. Wild's taste stays clear with them.",
-          pair:"Vanilla or strawberry syrup, coconut milk, or flavoured milk."}
+        cloud:{lv:["Low","Low"],tag:"Smooth & Creamy", text:"A delicate matcha with natural sweetness, a creamy body and low bitterness.",
+          why:"You love a soft, gentle taste. Cloud is our smoothest matcha, naturally sweet and creamy with low bitterness.",
+          pair:"A classic latte that shows off its smoothness, or try it straight with water. Lovely with any milk or add-in."},
+        grove:{lv:["Medium","Medium"],tag:"Balanced & Rich", text:"A balanced, rich matcha with nutty, lightly toasted notes.",
+          why:"You want a balanced matcha you can really taste. Grove is rounded and warm, with nutty, lightly toasted notes.",
+          pair:"A warm latte that brings out its nutty notes, with a pinch of cinnamon if you like. Lovely with any milk or add-in."},
+        wild:{lv:["High","Low"],tag:"Bold & Vibrant", text:"A bold, vibrant matcha with a clear flavour and low bitterness.",
+          why:"You want the matcha to come through clearly. Wild is our boldest, with a present flavour and low bitterness.",
+          pair:"A strawberry or vanilla latte: its flavour stays clear alongside other flavours. Lovely with any milk or add-in."}
       }
     }
   };
