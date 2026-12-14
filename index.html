@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style id="mm-loader-css">
+/* Branded loader: shows on first paint, leaves as soon as the page has loaded (no added delay) */
+.mm-loader{position:fixed;inset:0;z-index:9999;background:#F3E7D3;display:grid;place-items:center;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.mm-loader:after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;background:radial-gradient(ellipse 30px 26px at 50% 0,#F3E7D3 98%,#0000 100%) 0 0/60px 34px repeat-x}
+.mm-stage{position:relative;width:240px;height:240px;display:grid;place-items:center;transition:transform .35s ease,opacity .35s ease}
+.mm-orb{position:absolute;width:176px;height:176px;border-radius:50%;background:#FFBDBD;animation:mmOrb .7s cubic-bezier(.2,.9,.3,1.25) both}
+.mm-dot{position:absolute;width:38px;height:38px;border-radius:50%;background:#FF7F7A;top:30px;left:34px;animation:mmPop .45s .3s cubic-bezier(.2,.9,.3,1.4) both}
+.mm-leaf{position:absolute;width:62px;height:31px;border-radius:100% 0 100% 0;background:#A7C957;top:36px;right:22px;transform-origin:0 100%;animation:mmLeaf 1.1s .35s cubic-bezier(.3,.7,.3,1) both}
+.mm-logo{position:relative;width:168px;height:auto;animation:mmLogo .65s .15s cubic-bezier(.2,.8,.3,1.1) both}
+.mm-dots{position:absolute;bottom:6px;display:flex;gap:9px}
+.mm-dots i{width:9px;height:9px;border-radius:50%;animation:mmBeat 1.05s infinite ease-in-out both}
+.mm-dots i:nth-child(1){background:#FFBDBD}.mm-dots i:nth-child(2){background:#A7C957;animation-delay:.15s}.mm-dots i:nth-child(3){background:#0F3D2E;animation-delay:.3s}
+.mm-out{transform:translateY(calc(-100% - 40px));pointer-events:none}
+.mm-out .mm-stage{transform:scale(.94);opacity:0}
+@keyframes mmOrb{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes mmPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes mmLeaf{0%{transform:rotate(-70deg) scale(.4);opacity:0}55%{transform:rotate(-8deg) scale(1);opacity:1}100%{transform:rotate(-22deg)}}
+@keyframes mmLogo{from{transform:translateY(14px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes mmBeat{0%,80%,100%{transform:translateY(0);opacity:.55}40%{transform:translateY(-7px);opacity:1}}
+@media (min-width:900px){.mm-stage{scale:1.3}}
+@media (prefers-reduced-motion:reduce){.mm-loader{transition:opacity .25s ease}.mm-loader *{animation:none!important}.mm-out{transform:none;opacity:0}.mm-loader:after{display:none}}
+</style>
+<noscript><style>.mm-loader{display:none}</style></noscript>
 <title>ما تدري وش تبي؟ | Mossy Matcha</title>
 <meta name="description" content="جاوب على ٣ أسئلة بسيطة ونقول لك أي ماتشا من موسي تناسب ذوقك.">
 <meta property="og:title" content="ما تدري وش تبي؟ | Mossy Matcha">
@@ -120,6 +143,13 @@ body:after{width:300px;height:300px;background:#A7C957;opacity:.35;bottom:-110px
 </style>
 </head>
 <body>
+<div class="mm-loader" id="mmLoader" aria-hidden="true"><div class="mm-stage"><span class="mm-orb"></span><span class="mm-dot"></span><span class="mm-leaf"></span><img class="mm-logo" src="img/logo.png" alt="" width="291" height="133" fetchpriority="high"><span class="mm-dots"><i></i><i></i><i></i></span></div></div>
+<script>
+(function(){var el=document.getElementById('mmLoader');if(!el)return;var done=false;
+function hide(){if(done)return;done=true;requestAnimationFrame(function(){el.classList.add('mm-out');setTimeout(function(){el.remove()},800)})}
+if(document.readyState==='complete')hide();else window.addEventListener('load',hide);
+setTimeout(hide,2500);})();
+</script>
 <div class="leafd" style="top:120px;right:-20px;transform:rotate(-25deg)"></div><div class="leafd" style="bottom:160px;left:-10px;transform:rotate(30deg);background:#FFBDBD"></div>
 <div class="wrap">
   <header>
