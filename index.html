@@ -186,21 +186,21 @@ setTimeout(hide,2500);})();
       resultKicker:"الماتشا الأقرب لذوقك", why:"ليش اخترناها لك", pair:"نقترح معها لتجربة أحلى",
       see:"شوف المنتج", share:"شارك نتيجتك", shareText:function(n){return "طلعت لي "+n+" في اختبار ذوق موسي ماتشا! جرّب وشوف وش يطلع لك: ";}, restart:"أعد الاختبار", all:"تصفح المنتجات",
       q:[
-        {t:"وش علاقتك بالماتشا؟", o:[
-          {k:"cloud", t:"جديد عليها، أو أحبها ناعمة وهادية"},
-          {k:"grove", t:"أشربها كثير، وأبي وحدة تمشي معي كل يوم"},
-          {k:"wild",  t:"أحب أضيف عليها: سيرب، نكهات، أو حليب بنكهة", s:"السيرب والنكهات تغطي على الماتشا الخفيفة، فاخترنا لك ماتشا طعمها يبقى واضح معها."},
-          {k:null,    t:"أحبها بكل الطرق", fixed:true}
+        {t:"كيف تشرب الماتشا عادةً؟", h:"اختر الأقرب لك، ما فيه جواب غلط.", o:[
+          {k:"cloud", t:"أول مرة أجربها، أو أحبها خفيفة وناعمة"},
+          {k:"grove", t:"لاتيه بالحليب، تقريبًا كل يوم"},
+          {k:"wild",  t:"مع إضافات: سيرب، نكهات، أو حليب بنكهة", s:"السيرب والنكهات تغطي على الماتشا الخفيفة، فاخترنا لك ماتشا طعمها يبقى واضح معها."},
+          {k:null,    t:"كل الطرق تمشي معي", fixed:true}
         ]},
-        {t:"أي طعم يعجبك أكثر؟", o:[
-          {k:"cloud", t:"ناعم وكريمي، بحلاوة طبيعية ومرارة قليلة"},
-          {k:"grove", t:"متوازن وعطري، بلمسة مكسرات تبان مع الحليب"},
-          {k:"wild",  t:"غني وحاضر، ويثبت حتى مع السيرب والنكهات"}
+        {t:"وش الطعم اللي تبيه في كوبك؟", h:"فكّر في طعم الماتشا نفسها، مو الحليب أو السكر.", o:[
+          {k:"cloud", t:"ناعم وكريمي: حلاوة طبيعية ومرارة قليلة"},
+          {k:"grove", t:"عطري ومتوازن: ريحة واضحة بلمسة مكسرات"},
+          {k:"wild",  t:"غني وقوي: طعم ماتشا يبان حتى مع السيرب"}
         ]},
-        {t:"لو كانت قهوة، كيف تحبها؟", h:"ذوقك في القهوة يقول لنا كثير عن ذوقك في الماتشا.", o:[
-          {k:"cloud", t:"فاتحة وناعمة"},
-          {k:"grove", t:"متوسطة ومتوازنة"},
-          {k:"wild",  t:"ثقيلة وغنية"}
+        {t:"وقهوتك، كيف تحبها؟", h:"ذوقك في القهوة يعطينا فكرة عن ذوقك في الماتشا.", o:[
+          {k:"cloud", t:"خفيفة وفاتحة، مثل لاتيه بحليب كثير"},
+          {k:"grove", t:"متوسطة، مثل الفلات وايت"},
+          {k:"wild",  t:"قوية وغنية، مثل الإسبريسو"}
         ]}
       ],
       r:{
@@ -223,21 +223,21 @@ setTimeout(hide,2500);})();
       resultKicker:"Your closest match", why:"Why we picked it", pair:"Our suggestion for the best cup",
       see:"View product", share:"Share your result", shareText:function(n){return "I got "+n+" on the Mossy Matcha taste quiz! Find yours: ";}, restart:"Retake the quiz", all:"Browse products",
       q:[
-        {t:"How well do you know matcha?", o:[
-          {k:"cloud", t:"I'm new to it, or I like it smooth and gentle"},
-          {k:"grove", t:"I drink it a lot and want one for every day"},
+        {t:"How do you usually drink matcha?", h:"Pick the closest one. There's no wrong answer.", o:[
+          {k:"cloud", t:"I'm trying it for the first time, or I like it light and smooth"},
+          {k:"grove", t:"As a milk latte, almost every day"},
           {k:"wild",  t:"I like adding things: syrups, flavours or flavoured milk", s:"Syrups and flavours hide a light matcha, so we pick one whose taste stays clear."},
-          {k:null,    t:"I enjoy it every way", fixed:true}
+          {k:null,    t:"Any way works for me", fixed:true}
         ]},
-        {t:"Which taste do you like most?", o:[
-          {k:"cloud", t:"Smooth and creamy, naturally sweet with little bitterness"},
-          {k:"grove", t:"Balanced and aromatic, with a nutty note that shows in milk"},
-          {k:"wild",  t:"Rich and present, holds up even with syrups"}
+        {t:"What taste do you want in your cup?", h:"Think about the matcha itself, not the milk or sugar.", o:[
+          {k:"cloud", t:"Smooth and creamy: natural sweetness, little bitterness"},
+          {k:"grove", t:"Aromatic and balanced: a clear scent with a nutty note"},
+          {k:"wild",  t:"Rich and bold: a matcha taste that shows even with syrup"}
         ]},
-        {t:"If it were coffee, how would you take it?", h:"Your coffee taste says a lot about your matcha taste.", o:[
-          {k:"cloud", t:"Light and smooth"},
-          {k:"grove", t:"Medium and balanced"},
-          {k:"wild",  t:"Dark and rich"}
+        {t:"And your coffee, how do you like it?", h:"Your coffee taste gives us a clue about your matcha taste.", o:[
+          {k:"cloud", t:"Light and mild, like a latte with lots of milk"},
+          {k:"grove", t:"Medium, like a flat white"},
+          {k:"wild",  t:"Strong and rich, like an espresso"}
         ]}
       ],
       r:{
@@ -319,7 +319,7 @@ setTimeout(hide,2500);})();
       '<div class="box"><b>'+L.why+'</b><p>'+esc(R.why)+'</p></div>'+
       '<div class="box"><b>'+L.pair+'</b><p>'+esc(R.pair)+'</p></div>'+
       '<div class="row"><a class="btn" href="'+P.url+'">'+L.see+(lang==="ar"?' ←':' →')+'</a></div>'+
-      '<div class="row2"><a class="btn share" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(L.shareText(P.name)+location.href.split("?")[0])+'">'+L.share+'</a>'+'<button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
+      '<div class="row"><button class="btn ghost" type="button" id="again">'+L.restart+'</button></div>'+
       '<button class="back" type="button" id="back">'+L.back+'</button></div>';
     document.getElementById("again").onclick=function(){step=0;answers=[];render();focusTop();};
     document.getElementById("back").onclick=function(){step=3;answers.length=2;render();focusTop();};
