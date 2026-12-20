@@ -165,7 +165,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
         wild: { tag: 'Rich & clear', lv: ['Rich', 'Low', 'Medium'], t: 'Premium Japanese matcha with a rich taste that stays clear even with syrups and flavours. We picked it because you lean towards a rich taste.', p: 'Regular milk, vanilla or strawberry syrup, or coconut milk.' } } } };
 
   const $ = q => document.querySelector(q), app = $('#app');
-  let lang = /[?&]lang=en/.test(location.search) ? 'en' : 'ar', step = 0, ans = [], order = [];
+  let lang = /[?&]lang=en/.test(location.search) || (!/[?&]lang=/.test(location.search) && /^https:\/\/(www\.)?mossymatcha\.com\//.test(document.referrer) && /mlang=en/.test(document.cookie)) ? 'en' : 'ar', step = 0, ans = [], order = [];
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const deal = () => order = T.ar.q.map(q => { const i = q.o.map((_, n) => n); return mix(i.filter(n => !q.o[n].last)).concat(i.filter(n => q.o[n].last)); });
   // One point per answer, highest total wins, any tie goes to the question 2 answer.
@@ -175,7 +175,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
   addEventListener('popstate', e => { step = Math.min(e.state?.step || 0, ans.length + 1, 4); if (step && !order.length) step = 0; draw(true); });
 
   function draw(focus) {
-    const L = T[lang]; document.documentElement.lang = lang; document.documentElement.dir = L.dir; SITE = lang === 'en' ? EN : AR; document.querySelectorAll('#logo,#home,#f1').forEach(a => a.href = SITE); document.querySelectorAll('#shop,#f2').forEach(a => a.href = SITE + '#products'); document.title = L.title + (lang === 'ar' ? ' | موسي ماتشا' : ' | Mossy Matcha');
+    const L = T[lang]; document.documentElement.lang = lang; document.cookie = 'mlang=' + lang + ';domain=.mossymatcha.com;path=/;max-age=31536000;samesite=lax;secure'; document.documentElement.dir = L.dir; SITE = lang === 'en' ? EN : AR; document.querySelectorAll('#logo,#home,#f1').forEach(a => a.href = SITE); document.querySelectorAll('#shop,#f2').forEach(a => a.href = SITE + '#products'); document.title = L.title + (lang === 'ar' ? ' | موسي ماتشا' : ' | Mossy Matcha');
     $('#lang').textContent = L.other; $('#lang').lang = lang === 'ar' ? 'en' : 'ar'; $('#shop').textContent = L.shop; $('#home span').textContent = L.home; $('#f1').textContent = L.home; $('#f2').textContent = L.store; document.body.className = '';
     if (!step) {
       app.innerHTML = `<div class="intro"><span class="eyebrow">${L.title}</span><h1 id="t" tabindex="-1">${L.h}<br><b>${L.h2}</b></h1><p>${L.p}</p><button class="btn" id="go" type="button">${L.start}</button><div class="tins" aria-hidden="true"><img src="site/tin-cloud.webp" alt=""><img src="site/tin-grove.webp" alt=""><img src="site/tin-wild.webp" alt=""></div></div>`;
