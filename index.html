@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* a picture that fails to arrive is asked for again; campaign tags (utm_*, ttclid) follow the customer to the shop */
+(function(){function again(i){var n=+(i.getAttribute('data-retry')||0);if(n>=3)return;i.setAttribute('data-retry',n+1);setTimeout(function(){i.src=i.getAttribute('src').split('?')[0]+'?r='+(n+1)},700*(n+1)*(n+1))}
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')again(t)},true);
+var q=location.search.match(/[?&](utm_[a-z]+|ttclid|fbclid|gclid)=[^&#]*/g);if(q){var tags=q.map(function(x){return x.slice(1)}).join('&');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!/^https:\/\/(www\.|store\.)?mossymatcha\.com/.test(a.href)||/[?&]utm_/.test(a.href))return;var u=a.href.split('#');a.href=u[0]+(u[0].indexOf('?')>-1?'&':'?')+tags+(u[1]?'#'+u[1]:'')},true)}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>محتار وش تختار؟ | موسي ماتشا</title>
 <meta name="description" content="جاوب على ثلاث أسئلة بسيطة ونقترح لك الماتشا اليابانية الفاخرة اللي تناسب ذوقك.">
@@ -18,7 +22,7 @@
 <link rel="stylesheet" href="site/fonts.css">
 <style>
 :root{--forest:#0F3D2E;--moss:#6B8F3E;--lime:#A7C957;--coral:#FF7F7A;--cream:#F3E7D3;--pink:#FFBDBD;--paper:#FBF6EC;--fh:'Baloo Bhaijaan 2','Noto Kufi Arabic',sans-serif;--ease:cubic-bezier(.22,.61,.36,1)}
-*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}:where(img){width:auto;height:auto}[hidden]{display:none!important}
 html{background:var(--cream)}
 body{font-family:'Noto Kufi Arabic','Baloo Bhaijaan 2',system-ui,sans-serif;color:var(--forest);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background .6s}
 button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
@@ -102,7 +106,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 </head>
 <body>
 <header class="nav">
-  <a class="logo" id="logo" href="https://store.mossymatcha.com/"><img src="site/logo.webp" alt="Mossy Matcha"></a>
+  <a class="logo" id="logo" href="https://store.mossymatcha.com/"><img src="site/logo.webp" width="700" height="326" alt="Mossy Matcha"></a>
   <a class="pill home" id="home" href="https://store.mossymatcha.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V20h-5.5v-5h-5v5H4z"/></svg><span></span></a>
   <a class="pill" id="shop" href="https://store.mossymatcha.com/#products"></a>
   <button class="pill lang" id="lang" type="button"></button>
@@ -178,11 +182,11 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
     const L = T[lang]; document.documentElement.lang = lang; document.cookie = 'mlang=' + lang + ';domain=.mossymatcha.com;path=/;max-age=31536000;samesite=lax;secure'; document.documentElement.dir = L.dir; SITE = lang === 'en' ? EN : AR; document.querySelectorAll('#logo,#home,#f1').forEach(a => a.href = SITE); document.querySelectorAll('#shop,#f2').forEach(a => a.href = SITE + '#products'); document.title = L.title + (lang === 'ar' ? ' | موسي ماتشا' : ' | Mossy Matcha');
     $('#lang').textContent = L.other; $('#lang').lang = lang === 'ar' ? 'en' : 'ar'; $('#shop').textContent = L.shop; $('#home span').textContent = L.home; $('#f1').textContent = L.home; $('#f2').textContent = L.store; document.body.className = '';
     if (!step) {
-      app.innerHTML = `<div class="intro"><span class="eyebrow">${L.title}</span><h1 id="t" tabindex="-1">${L.h}<br><b>${L.h2}</b></h1><p>${L.p}</p><button class="btn" id="go" type="button">${L.start}</button><div class="tins" aria-hidden="true"><img src="site/tin-cloud.webp" alt=""><img src="site/tin-grove.webp" alt=""><img src="site/tin-wild.webp" alt=""></div></div>`;
+      app.innerHTML = `<div class="intro"><span class="eyebrow">${L.title}</span><h1 id="t" tabindex="-1">${L.h}<br><b>${L.h2}</b></h1><p>${L.p}</p><button class="btn" id="go" type="button">${L.start}</button><div class="tins" aria-hidden="true"><img src="site/tin-cloud.webp" width="680" height="768" alt=""><img src="site/tin-grove.webp" width="680" height="768" alt=""><img src="site/tin-wild.webp" width="680" height="768" alt=""></div></div>`;
       $('#go').onclick = () => { deal(); ans = []; go(1); };
     } else if (step < 4) {
       const i = step - 1, q = L.q[i];
-      app.innerHTML = `<div class="deck" data-q="${step}"><img class="wk" src="site/whisk-matcha.webp" alt=""><div class="q"><div class="qtop"><span>${L.step(step)}</span><span class="dots" aria-hidden="true">${[1, 2, 3].map(n => `<i${n <= step ? ' class="on"' : ''}></i>`).join('')}</span></div><h2 id="t" tabindex="-1">${q.t}</h2><p class="hint">${q.h}</p><div class="opts" role="group" aria-labelledby="t">${order[i].map(n => `<button class="opt${ans[i] === n ? ' on' : ''}" type="button" data-n="${n}"${ans[i] === n ? ' aria-pressed="true"' : ''}>${q.o[n].t}</button>`).join('')}</div><div class="qfoot"><button class="back" id="back" type="button">${L.back}</button></div></div></div>`;
+      app.innerHTML = `<div class="deck" data-q="${step}"><img class="wk" src="site/whisk-matcha.webp" width="371" height="900" alt=""><div class="q"><div class="qtop"><span>${L.step(step)}</span><span class="dots" aria-hidden="true">${[1, 2, 3].map(n => `<i${n <= step ? ' class="on"' : ''}></i>`).join('')}</span></div><h2 id="t" tabindex="-1">${q.t}</h2><p class="hint">${q.h}</p><div class="opts" role="group" aria-labelledby="t">${order[i].map(n => `<button class="opt${ans[i] === n ? ' on' : ''}" type="button" data-n="${n}"${ans[i] === n ? ' aria-pressed="true"' : ''}>${q.o[n].t}</button>`).join('')}</div><div class="qfoot"><button class="back" id="back" type="button">${L.back}</button></div></div></div>`;
       let done = 0; app.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (done++) return; app.querySelectorAll('.on.opt').forEach(o => o.classList.remove('on')); b.classList.add('on'); ans[i] = +b.dataset.n; setTimeout(() => go(step + 1), 260); });
       $('#back').onclick = () => history.back();
     } else {
