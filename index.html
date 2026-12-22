@@ -176,20 +176,20 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       step: n => `Question ${n} of 3`, back: '← Back', got: 'Your matcha', see: n => `Shop ${n} →`, all: 'See all three', again: 'Start again', pair: 'Try it with', m: ['Matcha strength', 'Bitterness', 'Natural sweetness'],
       q: [
         { t: 'Do you add syrup or flavours to your matcha?', h: "The type of milk doesn't matter, we only ask about add-ins.", o: [
-          { k: 'wild', t: 'I like it flavoured', d: 'Syrup, or flavoured milk like vanilla. Flavours cover a light matcha, so you need a richer taste that shows through.' },
+          { k: 'wild', t: 'I like it flavoured', d: 'Syrup, or flavoured milk like vanilla. Flavours can hide a light matcha, so you need a richer taste that shows through.' },
           { k: ['cloud', 'grove'], t: 'I want to taste the matcha itself', d: 'With regular milk, no flavours covering it.' },
           { k: null, t: 'Depends on my mood', d: "That's fine, we'll go by your other answers.", last: 1 }] },
         { t: 'How much matcha taste do you want in your cup?', h: 'Never had matcha? Choose by your taste in general.', o: [
-          { k: 'cloud', t: 'Light', d: 'It comes through gently, smooth and creamy.' },
+          { k: 'cloud', t: 'Light', d: 'Gentle, with a smooth, creamy taste.' },
           { k: 'grove', t: 'Medium', d: 'Clear and balanced, with an aromatic scent and a nutty note.' },
           { k: 'wild', t: 'Rich', d: 'A deep matcha taste you notice in every sip.' }] },
-        { t: 'How do you feel about bitterness?', h: 'All matcha has a little bitterness: Cloud and Wild are low, Grove is a little higher.', o: [
+        { t: 'How do you feel about bitterness?', h: 'All matcha has a little bitterness: Cloud and Wild are low, Grove has a little more.', o: [
           { k: ['cloud', 'wild'], t: 'I want it low', d: 'Like Cloud (smooth) and Wild (rich): both have low bitterness.' },
           { k: 'grove', t: 'A little bitterness is fine', d: 'Like Grove: low to medium bitterness, with an aromatic scent and a nutty note.' },
-          { k: null, t: "Doesn't matter to me", d: 'All of ours range from low to medium bitterness.', last: 1 }] }],
-      tip: { cloud: { 0: 'Tip: syrups and flavours cover the light taste of Cloud, so go easy on them, or try Wild.' }, grove: { 0: 'If you add a lot of syrup, Wild comes through more clearly.' }, wild: { 1: 'With just milk, its rich taste comes through clearly.' } },
+          { k: null, t: "Doesn't matter to me", d: 'All three range from low to medium bitterness.', last: 1 }] }],
+      tip: { cloud: { 0: 'Tip: syrups and flavours hide the light taste of Cloud, so go easy on them, or try Wild.' }, grove: { 0: 'If you add a lot of syrup, Wild comes through more clearly.' }, wild: { 1: 'With regular milk, its rich taste comes through clearly.' } },
       r: {
-        cloud: { tag: 'Smooth & creamy', lv: ['Light', 'Low', 'Clear'], t: 'Premium Japanese matcha with natural sweetness and a creamy texture. We picked it because you lean towards a smooth taste.', p: 'Regular milk, coconut milk or vanilla-flavoured milk.' },
+        cloud: { tag: 'Smooth & creamy', lv: ['Light', 'Low', 'Noticeable'], t: 'Premium Japanese matcha with natural sweetness and a creamy texture. We picked it because you lean towards a smooth taste.', p: 'Regular milk, coconut milk or vanilla-flavoured milk.' },
         grove: { tag: 'Aromatic & everyday', lv: ['Medium', 'Low to medium', 'Low'], t: 'A balanced premium Japanese matcha, aromatic with a nutty note. We picked it because you lean towards a balanced taste.', p: 'Regular milk, coconut milk or almond milk.' },
         wild: { tag: 'Rich & clear', lv: ['Rich', 'Low', 'Medium'], t: 'Premium Japanese matcha with a rich taste that stays clear even with syrups and flavours. We picked it because you lean towards a rich taste.', p: 'Regular milk, vanilla or strawberry syrup, or coconut milk.' } } } };
 
