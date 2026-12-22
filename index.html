@@ -66,7 +66,7 @@ main{overflow-x:clip;width:100%;flex:1;display:flex;flex-direction:column;align-
 .hint{font-size:15px;line-height:1.8;color:#4c6156;margin:4px 0 18px}
 .opts{display:grid;gap:11px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;text-align:start;background:#fff;border:2px solid #E9DCC3;border-radius:20px;padding:12px 18px;font-size:16.5px;font-weight:500;line-height:1.65;transition:border-color .2s,background .2s,transform .25s}
-.opt:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #D8C7A6;background:#fff;transition:.2s}
+.opt>span{display:block}.opt small{display:block;font-size:13.5px;font-weight:400;line-height:1.6;color:#4d6b5f;margin-top:2px}.tip{background:#FFF3D6;border-radius:14px;padding:10px 14px;font-size:15px}.opt:before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #D8C7A6;background:#fff;transition:.2s}
 .opt.on{background:#DCE8B0;border-color:var(--forest)}.opt.on:before{border-color:var(--forest);background:var(--forest);box-shadow:inset 0 0 0 5px #DCE8B0}
 .qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .back{background:none;border:0;min-height:44px;padding:6px 10px;margin-inline-start:-10px;font-weight:700;font-size:15px}.back:hover{text-decoration:underline;text-underline-offset:5px}
@@ -149,9 +149,19 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       h: 'ما تدري وش تبي؟', h2: 'عادي، نساعدك.', p: 'ثلاث أسئلة بسيطة عن ذوقك، وبعدها نقترح لك الماتشا اليابانية الفاخرة اللي تناسبك.', start: 'ابدأ الآن ←',
       step: n => `السؤال ${n} من 3`, back: '→ رجوع', got: 'الماتشا الخاصة بك', see: n => `تسوّق ${n} ←`, all: 'شوف كل الأنواع', again: 'جاوب من جديد', pair: 'جرّبها مع', m: ["قوة الماتشا", "المرارة", "الحلاوة الطبيعية"],
       q: [
-        { t: 'كيف تحب قوام الماتشا؟', h: 'تخيّل أول رشفة من كوبك.', o: [{ k: 'cloud', t: 'كريمي وناعم' }, { k: 'grove', t: 'متوازن، بين الناعم والغني' }, { k: 'wild', t: 'غني وممتلئ' }, { k: null, t: 'كلها تعجبني', last: 1 }] },
-        { t: 'وش الطعم اللي تبيه في كوبك؟', h: 'فكّر في طعم الماتشا نفسها، مو الحليب أو الإضافات.', o: [{ k: 'cloud', t: 'ناعم وكريمي: حلاوة طبيعية ومرارة قليلة' }, { k: 'grove', t: 'عطري ومتوازن: ريحة واضحة بلمسة مكسرات' }, { k: 'wild', t: 'غني وواضح: طعم ماتشا عميق وحاضر' }] },
-        { t: 'وش موقفك من مرارة الماتشا؟', h: 'كل ماتشا فيها مرارة بسيطة، وش يناسبك أكثر؟', o: [{ k: 'cloud', t: 'أبيها قليلة، والطعم ناعم' }, { k: 'grove', t: 'عادي تبان شوي، والطعم متوازن' }, { k: 'wild', t: 'أبيها قليلة، والطعم غني' }, { k: null, t: 'ما تفرق معي', last: 1 }] }],
+        { t: 'تحط سيرب أو نكهات مع الماتشا؟', h: 'نوع الحليب مو مهم، نسأل عن الإضافات بس.', o: [
+          { k: 'wild', t: 'إيه، أحبها بنكهات', d: 'النكهات تغطي الماتشا الخفيفة، فتحتاج طعم يبان معها.' },
+          { k: ['cloud', 'grove'], t: 'لا، حليب بس أو تحلية بسيطة', d: 'كذا يبان طعم الماتشا نفسها بوضوح.' },
+          { k: null, t: 'أحيانًا', d: 'عادي، بنعتمد على باقي إجاباتك.', last: 1 }] },
+        { t: 'قد إيش تبي طعم الماتشا يبان في كوبك؟', h: 'ما جربت ماتشا قبل؟ اختر حسب ذوقك في الطعم عمومًا.', o: [
+          { k: 'cloud', t: 'خفيف', d: 'يبان بهدوء، وطعمه ناعم وكريمي.' },
+          { k: 'grove', t: 'متوسط', d: 'واضح ومتوازن، بريحة عطرية.' },
+          { k: 'wild', t: 'غني', d: 'طعم ماتشا عميق تحس فيه في كل رشفة.' }] },
+        { t: 'كيف المرارة معك؟', h: 'كل ماتشا فيها مرارة بسيطة، والفرق بين منتجاتنا صغير.', o: [
+          { k: ['cloud', 'wild'], t: 'أبيها قليلة', d: 'نقترح لك وحدة مرارتها قليلة.' },
+          { k: 'grove', t: 'شوية مرارة عادي', d: 'مرارة قليلة إلى متوسطة، مع طابع عطري.' },
+          { k: null, t: 'ما تفرق معي', d: 'عادي، بنعتمد على باقي إجاباتك.', last: 1 }] }],
+      tip: { cloud: { 0: 'نصيحة: السيرب والنكهات تغطي طعم Cloud الخفيف، فخففها، أو جرّب Wild.' }, grove: { 0: 'لو تحط سيرب كثير، Wild يبان معه أوضح.' }, wild: { 1: 'مع الحليب بس، طعمها الغني يبان واضح.' } },
       r: {
         cloud: { t: 'ماتشا يابانية فاخرة بحلاوة طبيعية وملمس كريمي. اقترحناها لك لأنك تميل للطعم الناعم.', p: 'حليب عادي، أو حليب جوز الهند، أو حليب بنكهة الفانيلا.' },
         grove: { t: 'ماتشا يابانية فاخرة متوازنة، بريحة عطرية ولمسة مكسرات. اقترحناها لك لأنك تميل للطعم المتوازن.', p: 'حليب عادي، أو حليب جوز الهند، أو حليب اللوز.' },
@@ -160,9 +170,19 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       h: 'Not sure what you want?', h2: "That's fine, we'll help.", p: "Three simple questions about your taste, then we'll suggest the premium Japanese matcha that suits you.", start: 'Start now →',
       step: n => `Question ${n} of 3`, back: '← Back', got: 'Your matcha', see: n => `Shop ${n} →`, all: 'See all three', again: 'Start again', pair: 'Try it with', m: ['Matcha strength', 'Bitterness', 'Natural sweetness'],
       q: [
-        { t: 'How do you like your matcha to feel?', h: 'Picture the first sip of your cup.', o: [{ k: 'cloud', t: 'Creamy and smooth' }, { k: 'grove', t: 'Balanced, between smooth and rich' }, { k: 'wild', t: 'Rich and full' }, { k: null, t: 'I like them all', last: 1 }] },
-        { t: 'What taste do you want in your cup?', h: 'Think about the matcha itself, not the milk or add-ins.', o: [{ k: 'cloud', t: 'Smooth and creamy: natural sweetness, little bitterness' }, { k: 'grove', t: 'Aromatic and balanced: a clear scent with a nutty note' }, { k: 'wild', t: 'Rich and clear: a deep, present matcha taste' }] },
-        { t: "How do you feel about matcha's bitterness?", h: 'All matcha has a little bitterness. What suits you best?', o: [{ k: 'cloud', t: 'Low bitterness, with a smooth taste' }, { k: 'grove', t: 'A little is fine, with a balanced taste' }, { k: 'wild', t: 'Low bitterness, with a rich taste' }, { k: null, t: "Doesn't matter to me", last: 1 }] }],
+        { t: 'Do you add syrup or flavours to your matcha?', h: "The type of milk doesn't matter, we only ask about add-ins.", o: [
+          { k: 'wild', t: 'Yes, I like it flavoured', d: 'Flavours cover a light matcha, so you need a taste that shows through.' },
+          { k: ['cloud', 'grove'], t: 'No, just milk or a little sweetener', d: 'That way the taste of the matcha itself comes through clearly.' },
+          { k: null, t: 'Sometimes', d: "That's fine, we'll go by your other answers.", last: 1 }] },
+        { t: 'How much matcha taste do you want in your cup?', h: 'Never had matcha? Choose by your taste in general.', o: [
+          { k: 'cloud', t: 'Light', d: 'It comes through gently, smooth and creamy.' },
+          { k: 'grove', t: 'Medium', d: 'Clear and balanced, with an aromatic scent.' },
+          { k: 'wild', t: 'Rich', d: 'A deep matcha taste you notice in every sip.' }] },
+        { t: 'How do you feel about bitterness?', h: 'All matcha has a little bitterness, and the difference between ours is small.', o: [
+          { k: ['cloud', 'wild'], t: 'I want it low', d: "We'll suggest one with low bitterness." },
+          { k: 'grove', t: 'A little bitterness is fine', d: 'Low to medium bitterness, with an aromatic character.' },
+          { k: null, t: "Doesn't matter to me", d: "That's fine, we'll go by your other answers.", last: 1 }] }],
+      tip: { cloud: { 0: 'Tip: syrups and flavours cover the light taste of Cloud, so go easy on them, or try Wild.' }, grove: { 0: 'If you add a lot of syrup, Wild comes through more clearly.' }, wild: { 1: 'With just milk, its rich taste comes through clearly.' } },
       r: {
         cloud: { tag: 'Smooth & creamy', lv: ['Light', 'Low', 'Clear'], t: 'Premium Japanese matcha with natural sweetness and a creamy texture. We picked it because you lean towards a smooth taste.', p: 'Regular milk, coconut milk or vanilla-flavoured milk.' },
         grove: { tag: 'Aromatic & everyday', lv: ['Medium', 'Low to medium', 'Low'], t: 'A balanced premium Japanese matcha, aromatic with a nutty note. We picked it because you lean towards a balanced taste.', p: 'Regular milk, coconut milk or almond milk.' },
@@ -172,8 +192,8 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
   let lang = /[?&]lang=en/.test(location.search) || (!/[?&]lang=/.test(location.search) && /^https:\/\/(www\.)?mossymatcha\.com\//.test(document.referrer) && /mlang=en/.test(document.cookie)) ? 'en' : 'ar', step = 0, ans = [], order = [];
   const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const deal = () => order = T.ar.q.map(q => { const i = q.o.map((_, n) => n); return mix(i.filter(n => !q.o[n].last)).concat(i.filter(n => q.o[n].last)); });
-  // One point per answer, highest total wins, any tie goes to the question 2 answer.
-  const pick = () => { const s = { cloud: 0, grove: 0, wild: 0 }; ans.forEach((n, i) => { const k = T.ar.q[i].o[n].k; if (k) s[k]++; }); const m = Math.max(...Object.values(s)), top = Object.keys(s).filter(k => s[k] === m); return top.length === 1 ? top[0] : T.ar.q[1].o[ans[1]].k; };
+  // One point for each product an answer names (some answers name two, the neutral ones none), highest total wins, any tie goes to the question 2 answer.
+  const pick = () => { const s = { cloud: 0, grove: 0, wild: 0 }; ans.forEach((n, i) => { [].concat(T.ar.q[i].o[n].k || []).forEach(k => s[k]++); }); const m = Math.max(...Object.values(s)), top = Object.keys(s).filter(k => s[k] === m); return top.length === 1 ? top[0] : T.ar.q[1].o[ans[1]].k; };
 
   function go(n) { step = n; history.pushState({ step }, ''); draw(true); }
   addEventListener('popstate', e => { step = Math.min(e.state?.step || 0, ans.length + 1, 4); if (step && !order.length) step = 0; draw(true); });
@@ -186,13 +206,13 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       $('#go').onclick = () => { deal(); ans = []; go(1); };
     } else if (step < 4) {
       const i = step - 1, q = L.q[i];
-      app.innerHTML = `<div class="deck" data-q="${step}"><img class="wk" src="site/whisk-matcha.webp" width="371" height="900" alt=""><div class="q"><div class="qtop"><span>${L.step(step)}</span><span class="dots" aria-hidden="true">${[1, 2, 3].map(n => `<i${n <= step ? ' class="on"' : ''}></i>`).join('')}</span></div><h2 id="t" tabindex="-1">${q.t}</h2><p class="hint">${q.h}</p><div class="opts" role="group" aria-labelledby="t">${order[i].map(n => `<button class="opt${ans[i] === n ? ' on' : ''}" type="button" data-n="${n}"${ans[i] === n ? ' aria-pressed="true"' : ''}>${q.o[n].t}</button>`).join('')}</div><div class="qfoot"><button class="back" id="back" type="button">${L.back}</button></div></div></div>`;
+      app.innerHTML = `<div class="deck" data-q="${step}"><img class="wk" src="site/whisk-matcha.webp" width="371" height="900" alt=""><div class="q"><div class="qtop"><span>${L.step(step)}</span><span class="dots" aria-hidden="true">${[1, 2, 3].map(n => `<i${n <= step ? ' class="on"' : ''}></i>`).join('')}</span></div><h2 id="t" tabindex="-1">${q.t}</h2><p class="hint">${q.h}</p><div class="opts" role="group" aria-labelledby="t">${order[i].map(n => `<button class="opt${ans[i] === n ? ' on' : ''}" type="button" data-n="${n}"${ans[i] === n ? ' aria-pressed="true"' : ''}><span>${q.o[n].t}${q.o[n].d ? `<small>${q.o[n].d}</small>` : ''}</span></button>`).join('')}</div><div class="qfoot"><button class="back" id="back" type="button">${L.back}</button></div></div></div>`;
       let done = 0; app.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (done++) return; app.querySelectorAll('.on.opt').forEach(o => o.classList.remove('on')); b.classList.add('on'); ans[i] = +b.dataset.n; setTimeout(() => go(step + 1), 260); });
       $('#back').onclick = () => history.back();
     } else {
       const k = pick(), p = P[k], r = L.r[k]; document.body.className = 'res-on r-' + k;
       app.innerHTML = `<div class="res"><div class="arch"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${S[k]()}</svg><img class="tin" src="site/tin-${k}.webp" alt="Mossy ${p.n}"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${S[k + 'Front']()}</svg></div>
-        <div class="rt"><span class="eyebrow">${L.got}</span><h1 id="t" tabindex="-1">${p.n}<small>${r.tag || p.tag}</small></h1><p>${r.t}</p><ul class="lv">${L.m.map((m, i) => `<li><span>${m}: <b>${(r.lv || p.w)[i]}</b></span><i aria-hidden="true"><u style="width:${p.lv[i]}%"></u></i></li>`).join('')}</ul><p class="pair"><b>${L.pair}:</b> ${r.p}</p>
+        <div class="rt"><span class="eyebrow">${L.got}</span><h1 id="t" tabindex="-1">${p.n}<small>${r.tag || p.tag}</small></h1><p>${r.t}</p>${(t => t ? `<p class="tip">${t}</p>` : '')((L.tip[k] || {})[ans[0]])}<ul class="lv">${L.m.map((m, i) => `<li><span>${m}: <b>${(r.lv || p.w)[i]}</b></span><i aria-hidden="true"><u style="width:${p.lv[i]}%"></u></i></li>`).join('')}</ul><p class="pair"><b>${L.pair}:</b> ${r.p}</p>
         <div class="acts"><a class="btn" href="${STORE + (lang === 'en' ? "/en" : "") + p.path}">${L.see(p.n)}</a><a class="btn ghost" href="${SITE}#products">${L.all}</a><button class="btn ghost" id="again" type="button">${L.again}</button><a class="btn ghost" href="${SITE}">${L.home}</a></div></div></div>`;
       $('#again').onclick = () => { deal(); ans = []; go(1); };
     }
