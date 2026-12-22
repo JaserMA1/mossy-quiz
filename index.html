@@ -102,6 +102,11 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
 @media (max-width:820px){.nav{padding:12px 16px}.nav .logo img{height:40px}.pill{font-size:14px;padding:0 15px}.res{grid-template-columns:1fr;justify-items:center;gap:20px}.arch{max-width:236px;aspect-ratio:1/1.02}.rt{justify-items:center;text-align:center;max-width:460px;width:100%}.lv li{text-align:start}.acts{justify-content:center}.acts .btn:first-child{width:100%}main{padding-bottom:120px}.land{height:150px}.wk{width:44px;top:-58px}.intro{gap:13px}body.res-on main{padding-top:0}}
 @media (max-height:500px) and (orientation:landscape){.tins{height:110px}main{padding-bottom:90px}.land{height:90px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+/* 2026-12-22: smaller question text, and the whisk sits above the card instead of over the words */
+.q h2{font-size:clamp(22px,3.6vw,30px);line-height:1.35}.opt{font-size:15.5px;min-height:54px;padding:10px 16px}.opt small{font-size:13px}.hint{font-size:14px;margin:2px 0 14px}.opts{gap:9px}
+/* the whisk stays in its first place on the card's corner; the words leave room for it */
+.q h2,.q .hint{padding-inline-end:76px}
+@media (max-width:820px){.q h2,.q .hint{padding-inline-end:0}.qtop{padding-inline-end:40px}}
 </style>
 </head>
 <body>
@@ -150,17 +155,17 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       step: n => `السؤال ${n} من 3`, back: '→ رجوع', got: 'الماتشا الخاصة بك', see: n => `تسوّق ${n} ←`, all: 'شوف كل الأنواع', again: 'جاوب من جديد', pair: 'جرّبها مع', m: ["قوة الماتشا", "المرارة", "الحلاوة الطبيعية"],
       q: [
         { t: 'تحط سيرب أو نكهات مع الماتشا؟', h: 'نوع الحليب مو مهم، نسأل عن الإضافات بس.', o: [
-          { k: 'wild', t: 'إيه، أحبها بنكهات', d: 'النكهات تغطي الماتشا الخفيفة، فتحتاج طعم يبان معها.' },
-          { k: ['cloud', 'grove'], t: 'لا، حليب بس أو تحلية بسيطة', d: 'كذا يبان طعم الماتشا نفسها بوضوح.' },
-          { k: null, t: 'أحيانًا', d: 'عادي، بنعتمد على باقي إجاباتك.', last: 1 }] },
+          { k: 'wild', t: 'أحبها بنكهة', d: 'سيرب، أو حليب بنكهة زي الفانيلا. النكهات تغطي الماتشا الخفيفة، فتحتاج طعم أغنى يبان معها.' },
+          { k: ['cloud', 'grove'], t: 'أحب أذوق الماتشا نفسها', d: 'مع حليب عادي، بدون نكهات تغطي طعمها.' },
+          { k: null, t: 'يعتمد على مزاجي', d: 'عادي، بنعتمد على باقي إجاباتك.', last: 1 }] },
         { t: 'قد إيش تبي طعم الماتشا يبان في كوبك؟', h: 'ما جربت ماتشا قبل؟ اختر حسب ذوقك في الطعم عمومًا.', o: [
           { k: 'cloud', t: 'خفيف', d: 'يبان بهدوء، وطعمه ناعم وكريمي.' },
-          { k: 'grove', t: 'متوسط', d: 'واضح ومتوازن، بريحة عطرية.' },
+          { k: 'grove', t: 'متوسط', d: 'واضح ومتوازن، بريحة عطرية ولمسة مكسرات.' },
           { k: 'wild', t: 'غني', d: 'طعم ماتشا عميق تحس فيه في كل رشفة.' }] },
-        { t: 'كيف المرارة معك؟', h: 'كل ماتشا فيها مرارة بسيطة، والفرق بين منتجاتنا صغير.', o: [
-          { k: ['cloud', 'wild'], t: 'أبيها قليلة', d: 'نقترح لك وحدة مرارتها قليلة.' },
-          { k: 'grove', t: 'شوية مرارة عادي', d: 'مرارة قليلة إلى متوسطة، مع طابع عطري.' },
-          { k: null, t: 'ما تفرق معي', d: 'عادي، بنعتمد على باقي إجاباتك.', last: 1 }] }],
+        { t: 'كيف المرارة معك؟', h: 'كل ماتشا فيها مرارة بسيطة: Cloud و Wild مرارتهم قليلة، و Grove أعلى شوي.', o: [
+          { k: ['cloud', 'wild'], t: 'أبيها قليلة', d: 'مثل Cloud (ناعمة) و Wild (غنية): مرارتهم قليلة.' },
+          { k: 'grove', t: 'شوية مرارة عادي', d: 'مثل Grove: مرارة قليلة إلى متوسطة، مع ريحة عطرية ولمسة مكسرات.' },
+          { k: null, t: 'ما تفرق معي', d: 'كل منتجاتنا مرارتها بين قليلة ومتوسطة.', last: 1 }] }],
       tip: { cloud: { 0: 'نصيحة: السيرب والنكهات تغطي طعم Cloud الخفيف، فخففها، أو جرّب Wild.' }, grove: { 0: 'لو تحط سيرب كثير، Wild يبان معه أوضح.' }, wild: { 1: 'مع الحليب بس، طعمها الغني يبان واضح.' } },
       r: {
         cloud: { t: 'ماتشا يابانية فاخرة بحلاوة طبيعية وملمس كريمي. اقترحناها لك لأنك تميل للطعم الناعم.', p: 'حليب عادي، أو حليب جوز الهند، أو حليب بنكهة الفانيلا.' },
@@ -171,17 +176,17 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       step: n => `Question ${n} of 3`, back: '← Back', got: 'Your matcha', see: n => `Shop ${n} →`, all: 'See all three', again: 'Start again', pair: 'Try it with', m: ['Matcha strength', 'Bitterness', 'Natural sweetness'],
       q: [
         { t: 'Do you add syrup or flavours to your matcha?', h: "The type of milk doesn't matter, we only ask about add-ins.", o: [
-          { k: 'wild', t: 'Yes, I like it flavoured', d: 'Flavours cover a light matcha, so you need a taste that shows through.' },
-          { k: ['cloud', 'grove'], t: 'No, just milk or a little sweetener', d: 'That way the taste of the matcha itself comes through clearly.' },
-          { k: null, t: 'Sometimes', d: "That's fine, we'll go by your other answers.", last: 1 }] },
+          { k: 'wild', t: 'I like it flavoured', d: 'Syrup, or flavoured milk like vanilla. Flavours cover a light matcha, so you need a richer taste that shows through.' },
+          { k: ['cloud', 'grove'], t: 'I want to taste the matcha itself', d: 'With regular milk, no flavours covering it.' },
+          { k: null, t: 'Depends on my mood', d: "That's fine, we'll go by your other answers.", last: 1 }] },
         { t: 'How much matcha taste do you want in your cup?', h: 'Never had matcha? Choose by your taste in general.', o: [
           { k: 'cloud', t: 'Light', d: 'It comes through gently, smooth and creamy.' },
-          { k: 'grove', t: 'Medium', d: 'Clear and balanced, with an aromatic scent.' },
+          { k: 'grove', t: 'Medium', d: 'Clear and balanced, with an aromatic scent and a nutty note.' },
           { k: 'wild', t: 'Rich', d: 'A deep matcha taste you notice in every sip.' }] },
-        { t: 'How do you feel about bitterness?', h: 'All matcha has a little bitterness, and the difference between ours is small.', o: [
-          { k: ['cloud', 'wild'], t: 'I want it low', d: "We'll suggest one with low bitterness." },
-          { k: 'grove', t: 'A little bitterness is fine', d: 'Low to medium bitterness, with an aromatic character.' },
-          { k: null, t: "Doesn't matter to me", d: "That's fine, we'll go by your other answers.", last: 1 }] }],
+        { t: 'How do you feel about bitterness?', h: 'All matcha has a little bitterness: Cloud and Wild are low, Grove is a little higher.', o: [
+          { k: ['cloud', 'wild'], t: 'I want it low', d: 'Like Cloud (smooth) and Wild (rich): both have low bitterness.' },
+          { k: 'grove', t: 'A little bitterness is fine', d: 'Like Grove: low to medium bitterness, with an aromatic scent and a nutty note.' },
+          { k: null, t: "Doesn't matter to me", d: 'All of ours range from low to medium bitterness.', last: 1 }] }],
       tip: { cloud: { 0: 'Tip: syrups and flavours cover the light taste of Cloud, so go easy on them, or try Wild.' }, grove: { 0: 'If you add a lot of syrup, Wild comes through more clearly.' }, wild: { 1: 'With just milk, its rich taste comes through clearly.' } },
       r: {
         cloud: { tag: 'Smooth & creamy', lv: ['Light', 'Low', 'Clear'], t: 'Premium Japanese matcha with natural sweetness and a creamy texture. We picked it because you lean towards a smooth taste.', p: 'Regular milk, coconut milk or vanilla-flavoured milk.' },
