@@ -169,9 +169,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
           { k: null, t: 'ما تفرق معي', d: 'عادي، بنعتمد على باقي إجاباتك.', last: 1 }] }],
       tip: { cloud: { 0: 'نصيحة: السيرب والنكهات تغطي طعم Cloud الخفيف، فخففها، أو جرّب Wild.' }, grove: { 0: 'لو تحط سيرب كثير، Wild يبان معه أوضح.' }, wild: { 1: 'مع الحليب بس، طعمها الغني يبان واضح.' } },
       r: {
-        cloud: { t: 'ماتشا يابانية فاخرة بحلاوة طبيعية وملمس كريمي. اقترحناها لك لأنك تميل للطعم الناعم.', p: 'حليب عادي، أو حليب جوز الهند، أو حليب بنكهة الفانيلا.' },
-        grove: { t: 'ماتشا يابانية فاخرة متوازنة، بريحة عطرية ولمسة مكسرات. اقترحناها لك لأنك تميل للطعم المتوازن.', p: 'حليب عادي، أو حليب جوز الهند، أو حليب اللوز.' },
-        wild: { t: 'ماتشا يابانية فاخرة بطعم غني يبقى واضح حتى مع السيرب والنكهات. اقترحناها لك لأنك تميل للطعم الغني.', p: 'حليب عادي، أو سيرب فانيلا أو فراولة، أو حليب جوز الهند.' } } },
+        cloud: { t: 'ماتشا يابانية فاخرة بحلاوة طبيعية وملمس كريمي. اقترحناها لك لأنك تميل للطعم الناعم.', p: 'حليب عادي، أو حليب بنكهة الفانيلا، أو حليب جوز الهند. وفي النهاية الذوق ذوقك، جرّبها بالطريقة اللي تحبها.' },
+        grove: { t: 'ماتشا يابانية فاخرة متوازنة، بريحة عطرية ولمسة مكسرات. اقترحناها لك لأنك تميل للطعم المتوازن.', p: 'حليب عادي، أو حليب بنكهة الفانيلا، أو حليب جوز الهند، أو حليب اللوز. وفي النهاية الذوق ذوقك، جرّبها بالطريقة اللي تحبها.' },
+        wild: { t: 'ماتشا يابانية فاخرة بطعم غني يبقى واضح حتى مع السيرب والنكهات. اقترحناها لك لأنك تميل للطعم الغني.', p: 'حليب عادي، أو حليب بنكهة الفانيلا، أو حليب جوز الهند، أو سيرب فانيلا أو فراولة. وفي النهاية الذوق ذوقك، جرّبها بالطريقة اللي تحبها.' } } },
     en: { dir: 'ltr', other: 'العربية', title: 'Not sure which one?', shop: 'Products', home: 'Home', store: 'Shop matcha',
       h: 'Not sure what you want?', h2: "That's fine, we'll help.", p: "Three simple questions about your taste, then we'll suggest the premium Japanese matcha that suits you.", start: 'Start now →',
       step: n => `Question ${n} of 3`, back: '← Back', got: 'Your matcha', see: n => `Shop ${n} →`, all: 'See all three', again: 'Start again', pair: 'Try it with', m: ['Matcha strength', 'Bitterness', 'Natural sweetness'],
@@ -190,9 +190,9 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
           { k: null, t: "Doesn't matter to me", d: "That's fine, we'll go by your other answers.", last: 1 }] }],
       tip: { cloud: { 0: 'Tip: syrups and flavours hide the light taste of Cloud, so go easy on them, or try Wild.' }, grove: { 0: 'If you add a lot of syrup, Wild comes through more clearly.' }, wild: { 1: 'With regular milk, its rich taste comes through clearly.' } },
       r: {
-        cloud: { tag: 'Smooth & creamy', lv: ['Light', 'Low', 'Noticeable'], t: 'Premium Japanese matcha with natural sweetness and a creamy texture. We picked it because you lean towards a smooth taste.', p: 'Regular milk, coconut milk or vanilla-flavoured milk.' },
-        grove: { tag: 'Aromatic & everyday', lv: ['Medium', 'Low to medium', 'Low'], t: 'A balanced premium Japanese matcha, aromatic with a nutty note. We picked it because you lean towards a balanced taste.', p: 'Regular milk, coconut milk or almond milk.' },
-        wild: { tag: 'Rich & clear', lv: ['Rich', 'Low', 'Medium'], t: 'Premium Japanese matcha with a rich taste that stays clear even with syrups and flavours. We picked it because you lean towards a rich taste.', p: 'Regular milk, vanilla or strawberry syrup, or coconut milk.' } } } };
+        cloud: { tag: 'Smooth & creamy', lv: ['Light', 'Low', 'Noticeable'], t: 'Premium Japanese matcha with natural sweetness and a creamy texture. We picked it because you lean towards a smooth taste.', p: 'Regular milk, vanilla-flavoured milk or coconut milk. In the end it is your taste, so enjoy it the way you like.' },
+        grove: { tag: 'Aromatic & everyday', lv: ['Medium', 'Low to medium', 'Low'], t: 'A balanced premium Japanese matcha, aromatic with a nutty note. We picked it because you lean towards a balanced taste.', p: 'Regular milk, vanilla-flavoured milk, coconut milk or almond milk. In the end it is your taste, so enjoy it the way you like.' },
+        wild: { tag: 'Rich & clear', lv: ['Rich', 'Low', 'Medium'], t: 'Premium Japanese matcha with a rich taste that stays clear even with syrups and flavours. We picked it because you lean towards a rich taste.', p: 'Regular milk, vanilla-flavoured milk, coconut milk, or vanilla or strawberry syrup. In the end it is your taste, so enjoy it the way you like.' } } } };
 
   const $ = q => document.querySelector(q), app = $('#app');
   let lang = /[?&]lang=en/.test(location.search) || (!/[?&]lang=/.test(location.search) && /^https:\/\/(www\.)?mossymatcha\.com\//.test(document.referrer) && /mlang=en/.test(document.cookie)) ? 'en' : 'ar', step = 0, ans = [], order = [];
