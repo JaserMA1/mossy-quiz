@@ -219,7 +219,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center;text-decoration:
       const k = pick(), p = P[k], r = L.r[k]; document.body.className = 'res-on r-' + k;
       app.innerHTML = `<div class="res"><div class="arch"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${S[k]()}</svg><img class="tin" src="site/tin-${k}.webp" alt="Mossy ${p.n}"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${S[k + 'Front']()}</svg></div>
         <div class="rt"><span class="eyebrow">${L.got}</span><h1 id="t" tabindex="-1">${p.n}<small>${r.tag || p.tag}</small></h1><p>${r.t}</p>${(t => t ? `<p class="tip">${t}</p>` : '')((L.tip[k] || {})[ans[0]])}<ul class="lv">${L.m.map((m, i) => `<li><span>${m}: <b>${(r.lv || p.w)[i]}</b></span><i aria-hidden="true"><u style="width:${p.lv[i]}%"></u></i></li>`).join('')}</ul><p class="pair"><b>${L.pair}:</b> ${r.p}</p>
-        <div class="acts"><a class="btn" href="${STORE + (lang === 'en' ? "/en" : "") + p.path}">${L.see(p.n)}</a><a class="btn ghost" href="${SITE}#products">${L.all}</a><button class="btn ghost" id="again" type="button">${L.again}</button><a class="btn ghost" href="${SITE}">${L.home}</a></div></div></div>`;
+        <div class="acts"><a class="btn" href="${STORE + (lang === 'en' ? "/en" : "/ar") + p.path}">${L.see(p.n)}</a><a class="btn ghost" href="${SITE}#products">${L.all}</a><button class="btn ghost" id="again" type="button">${L.again}</button><a class="btn ghost" href="${SITE}">${L.home}</a></div></div></div>`;
       $('#again').onclick = () => { deal(); ans = []; go(1); };
     }
     if (focus) { $('#t').focus({ preventScroll: true }); scrollTo(0, 0); }
